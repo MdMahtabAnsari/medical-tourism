@@ -40,596 +40,520 @@
   },
   "tables": [
     {
-      "group": "Better Auth (generated)",
       "name": "user",
       "sql": "user",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
       "fields": [
         {
           "name": "id",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": "Primary key"
         },
         {
           "name": "name",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "email",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "emailVerified",
           "type": "bool",
           "nullable": false,
           "default": "false",
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "image",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
         },
         {
           "name": "updatedAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "isAnonymous",
+          "type": "bool",
+          "nullable": true,
+          "default": "false",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "phoneNumber",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "phoneNumberVerified",
+          "type": "bool",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
         },
         {
           "name": "twoFactorEnabled",
           "type": "bool",
           "nullable": true,
           "default": "false",
-          "ref": null
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "displayUsername",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "banned",
+          "type": "bool",
+          "nullable": true,
+          "default": "false",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "banReason",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "banExpires",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
         }
       ],
-      "unique": [],
+      "unique": [
+        [
+          "email"
+        ],
+        [
+          "phoneNumber"
+        ],
+        [
+          "username"
+        ]
+      ],
       "indexes": [],
       "checks": [],
       "route": null,
-      "access": "Better Auth server only",
+      "access": "Better Auth server",
       "file": "auth.ts",
       "auth": true
     },
     {
-      "group": "Better Auth (generated)",
       "name": "session",
       "sql": "session",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
       "fields": [
         {
           "name": "id",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": "Primary key"
+        },
+        {
+          "name": "expiresAt",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
         },
         {
           "name": "token",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
-        },
-        {
-          "name": "expiresAt",
-          "type": "ts",
-          "nullable": false,
-          "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
         },
         {
           "name": "updatedAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": null,
+          "ref": null,
+          "note": ""
         },
         {
           "name": "ipAddress",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "userAgent",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "userId",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": "user"
+          "ref": "user",
+          "note": ""
         },
         {
           "name": "activeOrganizationId",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "activeTeamId",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "impersonatedBy",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
         }
       ],
-      "unique": [],
-      "indexes": [],
+      "unique": [
+        [
+          "token"
+        ]
+      ],
+      "indexes": [
+        [
+          "userId"
+        ]
+      ],
       "checks": [],
       "route": null,
-      "access": "Better Auth server only",
+      "access": "Better Auth server",
       "file": "auth.ts",
       "auth": true
     },
     {
-      "group": "Better Auth (generated)",
       "name": "account",
       "sql": "account",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
       "fields": [
         {
           "name": "id",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": "Primary key"
         },
         {
           "name": "accountId",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "providerId",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "userId",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": "user"
+          "ref": "user",
+          "note": ""
         },
         {
           "name": "accessToken",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "refreshToken",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "idToken",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "accessTokenExpiresAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "refreshTokenExpiresAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "scope",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "password",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
         },
         {
           "name": "updatedAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": null,
+          "ref": null,
+          "note": ""
         }
       ],
       "unique": [],
-      "indexes": [],
+      "indexes": [
+        [
+          "userId"
+        ]
+      ],
       "checks": [],
       "route": null,
-      "access": "Better Auth server only",
+      "access": "Better Auth server",
       "file": "auth.ts",
       "auth": true
     },
     {
-      "group": "Better Auth (generated)",
       "name": "verification",
       "sql": "verification",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
       "fields": [
         {
           "name": "id",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": "Primary key"
         },
         {
           "name": "identifier",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "value",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "expiresAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
         },
         {
           "name": "updatedAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
-          "ref": null
+          "default": "now()",
+          "ref": null,
+          "note": ""
         }
       ],
       "unique": [],
-      "indexes": [],
+      "indexes": [
+        [
+          "identifier"
+        ]
+      ],
       "checks": [],
       "route": null,
-      "access": "Better Auth server only",
+      "access": "Better Auth server",
       "file": "auth.ts",
       "auth": true
     },
     {
-      "group": "Better Auth (generated)",
       "name": "organization",
       "sql": "organization",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
+      "group": "Better Auth",
+      "description": "Company identity, billing defaults, case sequence and quote validity.",
       "fields": [
         {
           "name": "id",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": "Primary key"
         },
         {
           "name": "name",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "slug",
           "type": "text",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "logo",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
           "default": null,
-          "ref": null
+          "ref": null,
+          "note": ""
         },
         {
           "name": "metadata",
           "type": "text",
           "nullable": true,
           "default": null,
-          "ref": null
-        }
-      ],
-      "unique": [],
-      "indexes": [],
-      "checks": [],
-      "route": null,
-      "access": "Better Auth server only",
-      "file": "auth.ts",
-      "auth": true
-    },
-    {
-      "group": "Better Auth (generated)",
-      "name": "member",
-      "sql": "member",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
-      "fields": [
-        {
-          "name": "id",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "organizationId",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": "organization"
-        },
-        {
-          "name": "userId",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": "user"
-        },
-        {
-          "name": "role",
-          "type": "text",
-          "nullable": false,
-          "default": "member",
-          "ref": null
-        },
-        {
-          "name": "createdAt",
-          "type": "ts",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        }
-      ],
-      "unique": [],
-      "indexes": [],
-      "checks": [],
-      "route": null,
-      "access": "Better Auth server only",
-      "file": "auth.ts",
-      "auth": true
-    },
-    {
-      "group": "Better Auth (generated)",
-      "name": "invitation",
-      "sql": "invitation",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
-      "fields": [
-        {
-          "name": "id",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "organizationId",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": "organization"
-        },
-        {
-          "name": "email",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "role",
-          "type": "text",
-          "nullable": true,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "status",
-          "type": "text",
-          "nullable": false,
-          "default": "pending",
-          "ref": null
-        },
-        {
-          "name": "expiresAt",
-          "type": "ts",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "inviterId",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": "user"
-        },
-        {
-          "name": "createdAt",
-          "type": "ts",
-          "nullable": false,
-          "default": "now",
-          "ref": null
-        }
-      ],
-      "unique": [],
-      "indexes": [],
-      "checks": [],
-      "route": null,
-      "access": "Better Auth server only",
-      "file": "auth.ts",
-      "auth": true
-    },
-    {
-      "group": "Better Auth (generated)",
-      "name": "twoFactor",
-      "sql": "two_factor",
-      "description": "Authentication plugin managed. Regenerate using pinned Better Auth CLI; do not expose via domain CRUD.",
-      "fields": [
-        {
-          "name": "id",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "userId",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": "user"
-        },
-        {
-          "name": "secret",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "backupCodes",
-          "type": "text",
-          "nullable": false,
-          "default": null,
-          "ref": null
-        },
-        {
-          "name": "verified",
-          "type": "bool",
-          "nullable": false,
-          "default": "false",
-          "ref": null
-        },
-        {
-          "name": "failedVerificationCount",
-          "type": "int",
-          "nullable": false,
-          "default": "0",
-          "ref": null
-        },
-        {
-          "name": "lockedUntil",
-          "type": "ts",
-          "nullable": true,
-          "default": null,
-          "ref": null
-        }
-      ],
-      "unique": [],
-      "indexes": [],
-      "checks": [],
-      "route": null,
-      "access": "Better Auth server only",
-      "file": "auth.ts",
-      "auth": true
-    },
-    {
-      "group": "Organization & access",
-      "name": "orgSettings",
-      "sql": "org_settings",
-      "description": "Tenant branding, localisation and booking defaults.",
-      "fields": [
-        {
-          "name": "id",
-          "type": "uuid",
-          "nullable": false,
-          "default": "random",
           "ref": null,
-          "note": "Primary key (UUID v4)."
-        },
-        {
-          "name": "organizationId",
-          "type": "authOrg",
-          "nullable": false,
-          "default": null,
-          "ref": "organization",
-          "note": "Tenant key; mandatory in every business query."
-        },
-        {
-          "name": "createdAt",
-          "type": "ts",
-          "nullable": false,
-          "default": "now",
-          "ref": null,
-          "note": "Creation time UTC."
-        },
-        {
-          "name": "updatedAt",
-          "type": "ts",
-          "nullable": false,
-          "default": "now",
-          "ref": null,
-          "note": "Service-managed update time UTC."
+          "note": ""
         },
         {
           "name": "legalName",
@@ -649,17 +573,17 @@
         },
         {
           "name": "baseCurrency",
-          "type": "currency",
+          "type": "text",
           "nullable": false,
           "default": "USD",
           "ref": null,
-          "note": "ISO 4217 currency code."
+          "note": ""
         },
         {
           "name": "timezone",
           "type": "text",
           "nullable": false,
-          "default": "Asia/Kolkata",
+          "default": "UTC",
           "ref": null,
           "note": ""
         },
@@ -677,7 +601,7 @@
           "nullable": false,
           "default": "1",
           "ref": null,
-          "note": ""
+          "note": "Server managed"
         },
         {
           "name": "quoteValidityDays",
@@ -690,7 +614,7 @@
       ],
       "unique": [
         [
-          "organizationId"
+          "slug"
         ]
       ],
       "indexes": [],
@@ -698,47 +622,103 @@
         "nextCaseSequence > 0",
         "quoteValidityDays > 0"
       ],
-      "route": "settings",
-      "access": "Organization owner",
-      "file": "access.ts"
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
     },
     {
-      "group": "Organization & access",
-      "name": "departments",
-      "sql": "departments",
-      "description": "Staff teams for scope and routing.",
+      "name": "organizationRole",
+      "sql": "organization_role",
+      "group": "Better Auth",
+      "description": "Dynamic permission definitions for this company.",
       "fields": [
         {
           "name": "id",
-          "type": "uuid",
+          "type": "text",
           "nullable": false,
-          "default": "random",
+          "default": null,
           "ref": null,
-          "note": "Primary key (UUID v4)."
+          "note": "Primary key"
         },
         {
           "name": "organizationId",
-          "type": "authOrg",
+          "type": "text",
           "nullable": false,
           "default": null,
           "ref": "organization",
-          "note": "Tenant key; mandatory in every business query."
+          "note": ""
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "permission",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "JSON permission map stored as text"
         },
         {
           "name": "createdAt",
-          "type": "ts",
+          "type": "timestamp",
           "nullable": false,
-          "default": "now",
+          "default": "now()",
           "ref": null,
-          "note": "Creation time UTC."
+          "note": ""
         },
         {
           "name": "updatedAt",
-          "type": "ts",
-          "nullable": false,
-          "default": "now",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
           "ref": null,
-          "note": "Service-managed update time UTC."
+          "note": ""
+        }
+      ],
+      "unique": [
+        [
+          "organizationId",
+          "id"
+        ],
+        [
+          "organizationId",
+          "role"
+        ]
+      ],
+      "indexes": [
+        [
+          "organizationId"
+        ],
+        [
+          "role"
+        ]
+      ],
+      "checks": [],
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
+    },
+    {
+      "name": "team",
+      "sql": "team",
+      "group": "Better Auth",
+      "description": "A group of staff in one company.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "Primary key"
         },
         {
           "name": "name",
@@ -749,7 +729,221 @@
           "note": ""
         },
         {
-          "name": "code",
+          "name": "memberCount",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "organizationId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "organization",
+          "note": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        }
+      ],
+      "unique": [
+        [
+          "organizationId",
+          "id"
+        ]
+      ],
+      "indexes": [
+        [
+          "organizationId"
+        ]
+      ],
+      "checks": [],
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
+    },
+    {
+      "name": "teamMember",
+      "sql": "team_member",
+      "group": "Better Auth",
+      "description": "Connect a user to a team. Check their company membership separately.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "Primary key"
+        },
+        {
+          "name": "teamId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "team",
+          "note": ""
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "user",
+          "note": ""
+        },
+        {
+          "name": "membershipKey",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        }
+      ],
+      "unique": [
+        [
+          "membershipKey"
+        ],
+        [
+          "teamId",
+          "userId"
+        ]
+      ],
+      "indexes": [
+        [
+          "teamId"
+        ],
+        [
+          "userId"
+        ]
+      ],
+      "checks": [],
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
+    },
+    {
+      "name": "member",
+      "sql": "member",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "Primary key"
+        },
+        {
+          "name": "organizationId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "organization",
+          "note": ""
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "user",
+          "note": ""
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false,
+          "default": "member",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        }
+      ],
+      "unique": [
+        [
+          "organizationId",
+          "userId"
+        ],
+        [
+          "organizationId",
+          "userId",
+          "id"
+        ]
+      ],
+      "indexes": [
+        [
+          "organizationId"
+        ],
+        [
+          "userId"
+        ]
+      ],
+      "checks": [],
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
+    },
+    {
+      "name": "invitation",
+      "sql": "invitation",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "Primary key"
+        },
+        {
+          "name": "organizationId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "organization",
+          "note": ""
+        },
+        {
+          "name": "email",
           "type": "text",
           "nullable": false,
           "default": null,
@@ -757,24 +951,146 @@
           "note": ""
         },
         {
-          "name": "active",
-          "type": "bool",
+          "name": "role",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "teamId",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "ref": "team",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "text",
           "nullable": false,
+          "default": "pending",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "expiresAt",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "inviterId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "user",
+          "note": ""
+        }
+      ],
+      "unique": [],
+      "indexes": [
+        [
+          "organizationId"
+        ],
+        [
+          "email"
+        ]
+      ],
+      "checks": [],
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
+    },
+    {
+      "name": "twoFactor",
+      "sql": "two_factor",
+      "group": "Better Auth",
+      "description": "Managed by Better Auth.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": "Primary key"
+        },
+        {
+          "name": "secret",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "backupCodes",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "ref": "user",
+          "note": ""
+        },
+        {
+          "name": "verified",
+          "type": "bool",
+          "nullable": true,
           "default": "true",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "failedVerificationCount",
+          "type": "int",
+          "nullable": true,
+          "default": "0",
+          "ref": null,
+          "note": ""
+        },
+        {
+          "name": "lockedUntil",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
           "ref": null,
           "note": ""
         }
       ],
-      "unique": [
+      "unique": [],
+      "indexes": [
         [
-          "code"
+          "secret"
+        ],
+        [
+          "userId"
         ]
       ],
-      "indexes": [],
       "checks": [],
-      "route": "departments",
-      "access": "Owner, admin",
-      "file": "access.ts"
+      "route": null,
+      "access": "Better Auth server",
+      "file": "auth.ts",
+      "auth": true
     },
     {
       "group": "Organization & access",
@@ -847,14 +1163,6 @@
           "note": "Allowed values: INVITED, ACTIVE, SUSPENDED, REVOKED"
         },
         {
-          "name": "departmentId",
-          "type": "@departments",
-          "nullable": true,
-          "default": null,
-          "ref": "departments",
-          "note": "Tenant-scoped foreign key \u2192 departments.id (composite organization ID)"
-        },
-        {
           "name": "displayName",
           "type": "text",
           "nullable": false,
@@ -873,7 +1181,6 @@
       ],
       "indexes": [
         [
-          "departmentId",
           "status"
         ]
       ],
@@ -1103,7 +1410,7 @@
           "nullable": false,
           "default": null,
           "ref": "roles",
-          "note": "Tenant-scoped foreign key \u2192 roles.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → roles.id (composite organization ID)"
         },
         {
           "name": "permissionId",
@@ -1111,7 +1418,7 @@
           "nullable": false,
           "default": null,
           "ref": "permissions",
-          "note": "Tenant-scoped foreign key \u2192 permissions.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → permissions.id (composite organization ID)"
         },
         {
           "name": "scope",
@@ -1190,7 +1497,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "roleId",
@@ -1198,7 +1505,7 @@
           "nullable": false,
           "default": null,
           "ref": "roles",
-          "note": "Tenant-scoped foreign key \u2192 roles.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → roles.id (composite organization ID)"
         },
         {
           "name": "assignedById",
@@ -1206,7 +1513,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "startsAt",
@@ -1231,6 +1538,14 @@
           "default": null,
           "ref": null,
           "note": ""
+        },
+        {
+          "name": "dynamicRoleId",
+          "type": "text",
+          "ref": "organizationRole",
+          "nullable": true,
+          "default": null,
+          "note": "Composite key includes organizationId"
         }
       ],
       "unique": [
@@ -1294,7 +1609,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "permissionId",
@@ -1302,7 +1617,7 @@
           "nullable": false,
           "default": null,
           "ref": "permissions",
-          "note": "Tenant-scoped foreign key \u2192 permissions.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → permissions.id (composite organization ID)"
         },
         {
           "name": "reason",
@@ -1529,7 +1844,7 @@
           "nullable": false,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -1537,7 +1852,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "active",
@@ -1608,7 +1923,7 @@
           "nullable": false,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -1805,7 +2120,7 @@
           "nullable": false,
           "default": null,
           "ref": "hospitals",
-          "note": "Tenant-scoped foreign key \u2192 hospitals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → hospitals.id (composite organization ID)"
         },
         {
           "name": "specialtyId",
@@ -1813,7 +2128,7 @@
           "nullable": false,
           "default": null,
           "ref": "specialties",
-          "note": "Tenant-scoped foreign key \u2192 specialties.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → specialties.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -1928,7 +2243,7 @@
           "nullable": false,
           "default": null,
           "ref": "specialties",
-          "note": "Tenant-scoped foreign key \u2192 specialties.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → specialties.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -2022,7 +2337,7 @@
           "nullable": false,
           "default": null,
           "ref": "hospitals",
-          "note": "Tenant-scoped foreign key \u2192 hospitals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → hospitals.id (composite organization ID)"
         },
         {
           "name": "treatmentId",
@@ -2030,7 +2345,7 @@
           "nullable": false,
           "default": null,
           "ref": "treatments",
-          "note": "Tenant-scoped foreign key \u2192 treatments.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → treatments.id (composite organization ID)"
         },
         {
           "name": "currency",
@@ -2137,7 +2452,7 @@
           "nullable": false,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "reference",
@@ -2333,7 +2648,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "assignedToId",
@@ -2341,7 +2656,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "requestedTreatmentId",
@@ -2349,7 +2664,7 @@
           "nullable": true,
           "default": null,
           "ref": "treatments",
-          "note": "Tenant-scoped foreign key \u2192 treatments.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → treatments.id (composite organization ID)"
         },
         {
           "name": "nextFollowupAt",
@@ -2374,6 +2689,14 @@
           "default": "0",
           "ref": null,
           "note": ""
+        },
+        {
+          "name": "assignedTeamId",
+          "type": "text",
+          "ref": "team",
+          "nullable": true,
+          "default": null,
+          "note": "Composite key includes organizationId"
         }
       ],
       "unique": [
@@ -2391,6 +2714,9 @@
         ],
         [
           "referralPartnerId"
+        ],
+        [
+          "assignedTeamId"
         ]
       ],
       "checks": [],
@@ -2442,7 +2768,7 @@
           "nullable": false,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "actorId",
@@ -2450,7 +2776,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "channel",
@@ -2557,7 +2883,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -2705,7 +3031,7 @@
           "nullable": false,
           "default": null,
           "ref": "patients",
-          "note": "Tenant-scoped foreign key \u2192 patients.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → patients.id (composite organization ID)"
         },
         {
           "name": "passportCiphertext",
@@ -2815,7 +3141,7 @@
           "nullable": false,
           "default": null,
           "ref": "patients",
-          "note": "Tenant-scoped foreign key \u2192 patients.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → patients.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -2823,7 +3149,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "verifiedAt",
@@ -2902,7 +3228,7 @@
           "nullable": false,
           "default": null,
           "ref": "patients",
-          "note": "Tenant-scoped foreign key \u2192 patients.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → patients.id (composite organization ID)"
         },
         {
           "name": "purpose",
@@ -2966,7 +3292,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         }
       ],
       "unique": [],
@@ -3034,7 +3360,7 @@
           "nullable": false,
           "default": null,
           "ref": "patients",
-          "note": "Tenant-scoped foreign key \u2192 patients.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → patients.id (composite organization ID)"
         },
         {
           "name": "leadId",
@@ -3042,7 +3368,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "treatmentId",
@@ -3050,7 +3376,7 @@
           "nullable": true,
           "default": null,
           "ref": "treatments",
-          "note": "Tenant-scoped foreign key \u2192 treatments.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → treatments.id (composite organization ID)"
         },
         {
           "name": "status",
@@ -3098,7 +3424,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "preferredHospitalId",
@@ -3106,7 +3432,7 @@
           "nullable": true,
           "default": null,
           "ref": "hospitals",
-          "note": "Tenant-scoped foreign key \u2192 hospitals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → hospitals.id (composite organization ID)"
         },
         {
           "name": "preferredDoctorId",
@@ -3114,7 +3440,7 @@
           "nullable": true,
           "default": null,
           "ref": "doctors",
-          "note": "Tenant-scoped foreign key \u2192 doctors.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → doctors.id (composite organization ID)"
         },
         {
           "name": "closureReason",
@@ -3210,7 +3536,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -3218,7 +3544,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "kind",
@@ -3234,7 +3560,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "active",
@@ -3307,7 +3633,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "fromStatus",
@@ -3331,7 +3657,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "reason",
@@ -3406,7 +3732,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -3414,7 +3740,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "partnerId",
@@ -3422,7 +3748,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "consentId",
@@ -3430,7 +3756,7 @@
           "nullable": true,
           "default": null,
           "ref": "consents",
-          "note": "Tenant-scoped foreign key \u2192 consents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → consents.id (composite organization ID)"
         },
         {
           "name": "grantedById",
@@ -3438,7 +3764,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "scope",
@@ -3547,7 +3873,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "leadId",
@@ -3555,7 +3881,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "assignedToId",
@@ -3563,7 +3889,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "dueAt",
@@ -3671,7 +3997,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "doctorId",
@@ -3679,7 +4005,7 @@
           "nullable": true,
           "default": null,
           "ref": "doctors",
-          "note": "Tenant-scoped foreign key \u2192 doctors.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → doctors.id (composite organization ID)"
         },
         {
           "name": "reviewerId",
@@ -3687,7 +4013,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "status",
@@ -3798,7 +4124,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "hospitalId",
@@ -3806,7 +4132,7 @@
           "nullable": true,
           "default": null,
           "ref": "hospitals",
-          "note": "Tenant-scoped foreign key \u2192 hospitals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → hospitals.id (composite organization ID)"
         },
         {
           "name": "doctorId",
@@ -3814,7 +4140,7 @@
           "nullable": true,
           "default": null,
           "ref": "doctors",
-          "note": "Tenant-scoped foreign key \u2192 doctors.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → doctors.id (composite organization ID)"
         },
         {
           "name": "startsAt",
@@ -3938,7 +4264,7 @@
           "nullable": false,
           "default": null,
           "ref": "patients",
-          "note": "Tenant-scoped foreign key \u2192 patients.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → patients.id (composite organization ID)"
         },
         {
           "name": "caseId",
@@ -3946,7 +4272,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "kind",
@@ -3994,7 +4320,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "currentVersion",
@@ -4075,7 +4401,7 @@
           "nullable": false,
           "default": null,
           "ref": "documents",
-          "note": "Tenant-scoped foreign key \u2192 documents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → documents.id (composite organization ID)"
         },
         {
           "name": "version",
@@ -4139,7 +4465,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         }
       ],
       "unique": [
@@ -4208,7 +4534,7 @@
           "nullable": false,
           "default": null,
           "ref": "documents",
-          "note": "Tenant-scoped foreign key \u2192 documents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → documents.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -4216,7 +4542,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "partnerId",
@@ -4224,7 +4550,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "consentId",
@@ -4232,7 +4558,7 @@
           "nullable": true,
           "default": null,
           "ref": "consents",
-          "note": "Tenant-scoped foreign key \u2192 consents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → consents.id (composite organization ID)"
         },
         {
           "name": "grantedById",
@@ -4240,7 +4566,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "status",
@@ -4333,7 +4659,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "authorId",
@@ -4341,7 +4667,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "doctorId",
@@ -4349,7 +4675,7 @@
           "nullable": true,
           "default": null,
           "ref": "doctors",
-          "note": "Tenant-scoped foreign key \u2192 doctors.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → doctors.id (composite organization ID)"
         },
         {
           "name": "summaryCiphertext",
@@ -4439,7 +4765,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -4538,7 +4864,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "hospitalId",
@@ -4546,7 +4872,7 @@
           "nullable": true,
           "default": null,
           "ref": "hospitals",
-          "note": "Tenant-scoped foreign key \u2192 hospitals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → hospitals.id (composite organization ID)"
         },
         {
           "name": "quoteNumber",
@@ -4626,7 +4952,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "approvedById",
@@ -4634,7 +4960,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "releasedAt",
@@ -4731,7 +5057,7 @@
           "nullable": false,
           "default": null,
           "ref": "quotes",
-          "note": "Tenant-scoped foreign key \u2192 quotes.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → quotes.id (composite organization ID)"
         },
         {
           "name": "itemKind",
@@ -4795,7 +5121,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         }
       ],
       "unique": [],
@@ -4859,7 +5185,7 @@
           "nullable": false,
           "default": null,
           "ref": "quotes",
-          "note": "Tenant-scoped foreign key \u2192 quotes.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → quotes.id (composite organization ID)"
         },
         {
           "name": "actorId",
@@ -4867,7 +5193,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "fromStatus",
@@ -4958,7 +5284,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "quoteId",
@@ -4966,7 +5292,7 @@
           "nullable": true,
           "default": null,
           "ref": "quotes",
-          "note": "Tenant-scoped foreign key \u2192 quotes.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → quotes.id (composite organization ID)"
         },
         {
           "name": "invoiceNumber",
@@ -5125,7 +5451,7 @@
           "nullable": false,
           "default": null,
           "ref": "invoices",
-          "note": "Tenant-scoped foreign key \u2192 invoices.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → invoices.id (composite organization ID)"
         },
         {
           "name": "description",
@@ -5237,7 +5563,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "paymentNumber",
@@ -5309,7 +5635,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         }
       ],
       "unique": [
@@ -5381,7 +5707,7 @@
           "nullable": false,
           "default": null,
           "ref": "payments",
-          "note": "Tenant-scoped foreign key \u2192 payments.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → payments.id (composite organization ID)"
         },
         {
           "name": "invoiceId",
@@ -5389,7 +5715,7 @@
           "nullable": false,
           "default": null,
           "ref": "invoices",
-          "note": "Tenant-scoped foreign key \u2192 invoices.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → invoices.id (composite organization ID)"
         },
         {
           "name": "amount",
@@ -5470,7 +5796,7 @@
           "nullable": false,
           "default": null,
           "ref": "payments",
-          "note": "Tenant-scoped foreign key \u2192 payments.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → payments.id (composite organization ID)"
         },
         {
           "name": "refundNumber",
@@ -5518,7 +5844,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "approvedById",
@@ -5526,7 +5852,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "providerRefundId",
@@ -5611,7 +5937,7 @@
           "nullable": false,
           "default": null,
           "ref": "refunds",
-          "note": "Tenant-scoped foreign key \u2192 refunds.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → refunds.id (composite organization ID)"
         },
         {
           "name": "paymentAllocationId",
@@ -5619,7 +5945,7 @@
           "nullable": false,
           "default": null,
           "ref": "paymentAllocations",
-          "note": "Tenant-scoped foreign key \u2192 paymentAllocations.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → paymentAllocations.id (composite organization ID)"
         },
         {
           "name": "amount",
@@ -5692,7 +6018,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "partnerId",
@@ -5700,7 +6026,7 @@
           "nullable": false,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "contractId",
@@ -5708,7 +6034,7 @@
           "nullable": true,
           "default": null,
           "ref": "partnerContracts",
-          "note": "Tenant-scoped foreign key \u2192 partnerContracts.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partnerContracts.id (composite organization ID)"
         },
         {
           "name": "invoiceId",
@@ -5716,7 +6042,7 @@
           "nullable": true,
           "default": null,
           "ref": "invoices",
-          "note": "Tenant-scoped foreign key \u2192 invoices.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → invoices.id (composite organization ID)"
         },
         {
           "name": "currency",
@@ -5822,7 +6148,7 @@
           "nullable": false,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "settlementNumber",
@@ -5862,7 +6188,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "paidAt",
@@ -5943,7 +6269,7 @@
           "nullable": false,
           "default": null,
           "ref": "commissionSettlements",
-          "note": "Tenant-scoped foreign key \u2192 commissionSettlements.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → commissionSettlements.id (composite organization ID)"
         },
         {
           "name": "commissionId",
@@ -5951,7 +6277,7 @@
           "nullable": false,
           "default": null,
           "ref": "commissions",
-          "note": "Tenant-scoped foreign key \u2192 commissions.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → commissions.id (composite organization ID)"
         },
         {
           "name": "amount",
@@ -6023,7 +6349,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "partnerId",
@@ -6031,7 +6357,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "category",
@@ -6242,7 +6568,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "destinationCountry",
@@ -6367,7 +6693,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "providerId",
@@ -6375,7 +6701,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "mode",
@@ -6512,7 +6838,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "providerId",
@@ -6520,7 +6846,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "hotelName",
@@ -6667,7 +6993,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "providerId",
@@ -6675,7 +7001,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "pickup",
@@ -6811,7 +7137,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "name",
@@ -6917,7 +7243,7 @@
           "nullable": false,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "providerId",
@@ -6925,7 +7251,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "language",
@@ -7026,7 +7352,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "leadId",
@@ -7034,7 +7360,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "title",
@@ -7058,7 +7384,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "createdById",
@@ -7066,7 +7392,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "dueAt",
@@ -7161,7 +7487,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "leadId",
@@ -7169,7 +7495,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "subject",
@@ -7201,7 +7527,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         }
       ],
       "unique": [],
@@ -7262,7 +7588,7 @@
           "nullable": false,
           "default": null,
           "ref": "conversations",
-          "note": "Tenant-scoped foreign key \u2192 conversations.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → conversations.id (composite organization ID)"
         },
         {
           "name": "principalId",
@@ -7270,7 +7596,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "active",
@@ -7341,7 +7667,7 @@
           "nullable": false,
           "default": null,
           "ref": "conversations",
-          "note": "Tenant-scoped foreign key \u2192 conversations.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → conversations.id (composite organization ID)"
         },
         {
           "name": "senderId",
@@ -7349,7 +7675,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "direction",
@@ -7475,7 +7801,7 @@
           "nullable": false,
           "default": null,
           "ref": "messages",
-          "note": "Tenant-scoped foreign key \u2192 messages.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → messages.id (composite organization ID)"
         },
         {
           "name": "documentId",
@@ -7483,7 +7809,7 @@
           "nullable": false,
           "default": null,
           "ref": "documents",
-          "note": "Tenant-scoped foreign key \u2192 documents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → documents.id (composite organization ID)"
         }
       ],
       "unique": [
@@ -7562,7 +7888,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "assignedRoleId",
@@ -7570,7 +7896,7 @@
           "nullable": false,
           "default": null,
           "ref": "roles",
-          "note": "Tenant-scoped foreign key \u2192 roles.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → roles.id (composite organization ID)"
         },
         {
           "name": "targetLeadId",
@@ -7578,7 +7904,7 @@
           "nullable": true,
           "default": null,
           "ref": "leads",
-          "note": "Tenant-scoped foreign key \u2192 leads.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → leads.id (composite organization ID)"
         },
         {
           "name": "targetQuoteId",
@@ -7586,7 +7912,7 @@
           "nullable": true,
           "default": null,
           "ref": "quotes",
-          "note": "Tenant-scoped foreign key \u2192 quotes.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → quotes.id (composite organization ID)"
         },
         {
           "name": "targetPartnerId",
@@ -7594,7 +7920,7 @@
           "nullable": true,
           "default": null,
           "ref": "partners",
-          "note": "Tenant-scoped foreign key \u2192 partners.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → partners.id (composite organization ID)"
         },
         {
           "name": "targetRefundId",
@@ -7602,7 +7928,7 @@
           "nullable": true,
           "default": null,
           "ref": "refunds",
-          "note": "Tenant-scoped foreign key \u2192 refunds.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → refunds.id (composite organization ID)"
         },
         {
           "name": "targetSettlementId",
@@ -7610,7 +7936,7 @@
           "nullable": true,
           "default": null,
           "ref": "commissionSettlements",
-          "note": "Tenant-scoped foreign key \u2192 commissionSettlements.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → commissionSettlements.id (composite organization ID)"
         },
         {
           "name": "targetCaseShareId",
@@ -7618,7 +7944,7 @@
           "nullable": true,
           "default": null,
           "ref": "caseShares",
-          "note": "Tenant-scoped foreign key \u2192 caseShares.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → caseShares.id (composite organization ID)"
         },
         {
           "name": "targetAccessExceptionId",
@@ -7626,7 +7952,7 @@
           "nullable": true,
           "default": null,
           "ref": "accessExceptions",
-          "note": "Tenant-scoped foreign key \u2192 accessExceptions.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → accessExceptions.id (composite organization ID)"
         },
         {
           "name": "rationale",
@@ -7722,7 +8048,7 @@
           "nullable": false,
           "default": null,
           "ref": "approvalRequests",
-          "note": "Tenant-scoped foreign key \u2192 approvalRequests.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → approvalRequests.id (composite organization ID)"
         },
         {
           "name": "decidedById",
@@ -7730,7 +8056,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "decision",
@@ -7816,7 +8142,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "type",
@@ -7908,7 +8234,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "action",
@@ -8038,7 +8364,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "caseId",
@@ -8046,7 +8372,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "documentId",
@@ -8054,7 +8380,7 @@
           "nullable": true,
           "default": null,
           "ref": "documents",
-          "note": "Tenant-scoped foreign key \u2192 documents.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → documents.id (composite organization ID)"
         },
         {
           "name": "action",
@@ -8160,7 +8486,7 @@
           "nullable": true,
           "default": null,
           "ref": "cases",
-          "note": "Tenant-scoped foreign key \u2192 cases.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → cases.id (composite organization ID)"
         },
         {
           "name": "reportedById",
@@ -8168,7 +8494,7 @@
           "nullable": true,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "severity",
@@ -8534,7 +8860,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "operation",
@@ -8646,7 +8972,7 @@
           "nullable": false,
           "default": null,
           "ref": "principals",
-          "note": "Tenant-scoped foreign key \u2192 principals.id (composite organization ID)"
+          "note": "Tenant-scoped foreign key → principals.id (composite organization ID)"
         },
         {
           "name": "resource",

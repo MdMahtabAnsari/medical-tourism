@@ -1,5 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
-import { db, leads, patients, cases, orgSettings, approvalRequests, approvalDecisions, auditEvents, caseStatusHistory, outboxEvents } from "@carebridge/database";
+import { db, leads, patients, cases, organization, approvalRequests, approvalDecisions, auditEvents, caseStatusHistory, outboxEvents } from "@carebridge/database";
 import type { AccessContext } from "../../common/access/context.service.js";
 import { ConflictException, ForbiddenException, NotFoundException } from "@nestjs/common";
 
@@ -18,12 +18,12 @@ export async function approveLeadConversion(ctx: AccessContext, approvalId: stri
     const [lead] = await tx.select().from(leads).where(and(eq(leads.organizationId, organizationId), eq(leads.id, approval.targetLeadId))).for("update");
     if (!lead || lead.status !== "QUALIFIED" || lead.version !== approval.targetVersion || !lead.country) throw new ConflictException("Stale or incomplete lead");
     // Production: confirm consent evidence, deduplicate patient identity, and allocate coordinator before handoff.
-    const [counter] = await tx.update(orgSettings).set({ nextCaseSequence: sql`${orgSettings.nextCaseSequence} + 1`, updatedAt: new Date() })
-      .where(eq(orgSettings.organizationId, organizationId)).returning({ seq: orgSettings.nextCaseSequence });
+    const [counter] = await tx.update(organization).set({ nextCaseSequence: sql`${organization.nextCaseSequence} + 1` })
+      .where(eq(organization.id, organizationId)).returning({ seq: organization.nextCaseSequence });
     if (!counter) throw new ConflictException("Organization settings missing");
-    const [patient] = await tx.insert(patients).values({ organizationId, patientNumber: "PT-" + counter.seq, leadId: lead.id, name: lead.name,
+    const [patient] = await tx.insert(patients).values({ organizationId, patientNumber: "PT-" + (counter.seq - 1), leadId: lead.id, name: lead.name,
       email: lead.email, phone: lead.phone, country: lead.country, preferredLanguage: lead.preferredLanguage }).returning({ id: patients.id });
-    const [careCase] = await tx.insert(cases).values({ organizationId, caseNumber: "CB-" + counter.seq, patientId: patient.id, leadId: lead.id,
+    const [careCase] = await tx.insert(cases).values({ organizationId, caseNumber: "CB-" + (counter.seq - 1), patientId: patient.id, leadId: lead.id,
       treatmentId: lead.requestedTreatmentId, status: "ENQUIRY" }).returning({ id: cases.id });
     await tx.update(leads).set({ status: "CONVERTED", version: lead.version + 1, updatedAt: new Date() }).where(and(eq(leads.organizationId, organizationId), eq(leads.id, lead.id)));
     await tx.insert(caseStatusHistory).values({ organizationId, caseId: careCase.id, toStatus: "ENQUIRY", actorId: ctx.principalId, reason });

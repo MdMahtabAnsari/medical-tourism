@@ -4,23 +4,23 @@ require('../dist/blueprint/data.js')
 const {tables,endpoints}=window.CAREBRIDGE_DATABASE_BLUEPRINT
 const sql=new Map(tables.map(t=>[t.name,t.sql]))
 const split=s=>s?s.split(' '):[]
-const auth='session user member principals roleAssignments roles rolePermissions permissions'
+const auth='session user member organizationRole principals roleAssignments roles rolePermissions permissions'
 const rules={}
 function rule(key,read='',insert='',update='',conditional='',note=''){
  rules[key]={read,insert,update,conditional,note}
 }
-rule('principals.invite','organization member invitation departments','invitation','','','Invite as neutral member. The requested role is only a proposal. Do not create an active principal yet.')
-rule('principals.assign_role','organization','roleAssignments','member principals','session','Require independent approval and recent MFA. Revoke the previous assignment, then insert or reactivate the approved one. Create an invited principal first if absent. Invalidate stale sessions.')
+rule('principals.invite','organization member invitation team','invitation','','','Invite as neutral member. The requested role is only a proposal. Do not create an active principal yet.')
+rule('principals.assign_role','organization organizationRole','roleAssignments','member principals','session','Require independent approval and recent MFA. Revoke the previous assignment, then insert or reactivate the approved one. Create an invited principal first if absent. Invalidate stale sessions.')
 rule('principals.suspend','','','principals roleAssignments session','','Suspend the organization principal, revoke assignments and invalidate affected sessions. Preserve other memberships.')
 rule('roles.grant_permission','','rolePermissions','','rolePermissions','Insert or update the scoped grant. The matching code policy must also allow it.')
 rule('roles.revoke_permission','rolePermissions','','','','Remove the specified role permission and invalidate grant caches.')
 rule('leads.public_intake','organization treatments leads','leads','','','Only a new, validated enquiry creates a row. Deduplicate before sending.')
-rule('leads.assign','departments','','leads')
+rule('leads.assign','team teamMember member principals','','leads')
 rule('leads.request_conversion','leads','approvalRequests','','','No patient or case until a separate approval succeeds.')
 rule('patient_portal_links.create','patients','patientPortalLinks')
 rule('consents.revoke','','','consents','caseShares documentGrants','Invalidate only the grants dependent on this consent.')
 rule('cases.create','patients','cases caseStatusHistory')
-rule('cases.assign','cases departments','caseAssignments','','caseAssignments','End a previous assignment when replacing it.')
+rule('cases.assign','cases team','caseAssignments','','caseAssignments','End a previous assignment when replacing it.')
 rule('cases.transition','approvalRequests','caseStatusHistory','cases')
 rule('cases.request_share','cases consents partners','caseShares approvalRequests','','','Sharing stays pending until approved.')
 rule('case_shares.revoke','','','caseShares','documentGrants')
@@ -82,10 +82,18 @@ notice('reset','Account holder','Reset your password','Use the single-use link b
 notices['principals.invite'].message='{{organization}} • Check your invited email for a private invitation. It expires {{expires_at}}.'
 delete notices.verify.message
 delete notices.reset.message
-const related={leads:'partners',leadActivities:'leads',cases:'caseAssignments',patients:'patientPortalLinks',appointments:'cases doctors',consents:'patients',medicalReviews:'cases',followups:'cases',documents:'cases consents documentGrants',quotes:'cases',invoices:'cases',payments:'invoices',messages:'conversations conversationMembers',conversations:'conversationMembers',careMilestones:'carePlans',partnerContracts:'partners',doctors:'hospitals',tasks:'principals',visas:'cases',travelBookings:'cases',hotelBookings:'cases',transfers:'cases',interpreters:'cases',companions:'cases'}
+const related={leads:'partners team teamMember',leadActivities:'leads',cases:'caseAssignments',patients:'patientPortalLinks',appointments:'cases doctors',consents:'patients',medicalReviews:'cases',followups:'cases',documents:'cases consents documentGrants',quotes:'cases',invoices:'cases',payments:'invoices',messages:'conversations conversationMembers',conversations:'conversationMembers',careMilestones:'carePlans',partnerContracts:'partners',doctors:'hospitals',tasks:'principals',visas:'cases',travelBookings:'cases',hotelBookings:'cases',transfers:'cases',interpreters:'cases',companions:'cases'}
 const names=a=>[...new Set(a.flatMap(split))].map(n=>{if(!sql.has(n))throw Error(n);return sql.get(n)})
 const catalog=endpoints.map(e=>{
  let k=e.permission,write=e.method!=='GET',r=rules[k],t=e.table
+ if(e.native){
+  const membership=t==='teamMember'
+  return {method:e.method,path:e.path,guard:names(['user session organization member principals roles roleAssignments']),
+    read:names([t,membership?'team member':'',t==='session'?'team teamMember':'']),
+    insert:e.native==='insert'?names([t]):[],update:e.native==='update'?names([t]):[],
+    remove:e.native==='remove'?names([t,t==='team'?'teamMember':'']):[],
+    conditional:membership&&write?names(['team']):[],note:e.description,templates:[]}
+ }
  const templates=Object.entries(notices).filter(([key])=>key.split(':')[0]===k).map(([,n])=>n)
  const insert=names([r?r.insert:e.method==='POST'&&!e.path.includes('/{id}/')?t:'',write?'auditEvents':'',e.idempotency?'idempotencyKeys':'',templates.length?'outboxEvents':''])
  const update=names([r?r.update:e.method==='PATCH'||e.path.includes('/{id}/')&&write?t:''])

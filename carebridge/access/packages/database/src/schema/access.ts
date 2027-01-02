@@ -1,45 +1,7 @@
 import { pgTable, uuid, text, boolean, integer, date, timestamp, numeric, varchar, bigint, jsonb, unique, index, foreignKey, check } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import { organization, user, member } from "./auth.js";
+import { organization, user, member, organizationRole } from "./auth.js";
 import { principalKindEnum, principalStatusEnum, scopeEnum } from "./enums.js";
-
-/** Tenant branding, localisation and booking defaults. */
-export const orgSettings = pgTable("org_settings", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  organizationId: text("organization_id").notNull().references(() => organization.id, { onDelete: "restrict" }),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
-  legalName: text("legal_name").notNull(),
-  displayName: text("display_name").notNull(),
-  baseCurrency: varchar("base_currency", { length: 3 }).notNull().default("USD"),
-  timezone: text("timezone").notNull().default("Asia/Kolkata"),
-  defaultLocale: text("default_locale").notNull().default("en"),
-  nextCaseSequence: integer("next_case_sequence").notNull().default(1),
-  quoteValidityDays: integer("quote_validity_days").notNull().default(14),
-}, (t) => [
-  unique("org_settings_org_id_uq").on(t.organizationId, t.id),
-  unique("org_settings_u1").on(t.organizationId),
-  check("org_settings_c1", sql`${t.nextCaseSequence} > 0`),
-  check("org_settings_c2", sql`${t.quoteValidityDays} > 0`),
-]);
-export type OrgSettingsSelect = typeof orgSettings.$inferSelect;
-export type OrgSettingsInsert = typeof orgSettings.$inferInsert;
-
-/** Staff teams for scope and routing. */
-export const departments = pgTable("departments", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  organizationId: text("organization_id").notNull().references(() => organization.id, { onDelete: "restrict" }),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
-  name: text("name").notNull(),
-  code: text("code").notNull(),
-  active: boolean("active").notNull().default(true),
-}, (t) => [
-  unique("departments_org_id_uq").on(t.organizationId, t.id),
-  unique("departments_u1").on(t.organizationId, t.code),
-]);
-export type DepartmentsSelect = typeof departments.$inferSelect;
-export type DepartmentsInsert = typeof departments.$inferInsert;
 
 /** Domain identity linked to Better Auth user and membership; external identities have narrowly scoped grants. */
 export const principals = pgTable("principals", {
@@ -51,14 +13,13 @@ export const principals = pgTable("principals", {
   memberId: text("member_id").references(() => member.id, { onDelete: "restrict" }),
   kind: principalKindEnum("kind").notNull(),
   status: principalStatusEnum("status").notNull().default("INVITED"),
-  departmentId: uuid("department_id"),
   displayName: text("display_name").notNull(),
 }, (t) => [
   unique("principals_org_id_uq").on(t.organizationId, t.id),
   unique("principals_u1").on(t.organizationId, t.userId),
   unique("principals_u2").on(t.organizationId, t.memberId),
-  index("principals_i1").on(t.organizationId, t.departmentId, t.status),
-  foreignKey({ name: "principals_department_id_fk", columns: [t.organizationId, t.departmentId], foreignColumns: [departments.organizationId, departments.id] }).onDelete("restrict"),
+  index("principals_i1").on(t.organizationId, t.status),
+  foreignKey({name:"principal_membership_fk", columns:[t.organizationId,t.userId,t.memberId],foreignColumns:[member.organizationId,member.userId,member.id]}).onDelete("restrict"),
 ]);
 export type PrincipalsSelect = typeof principals.$inferSelect;
 export type PrincipalsInsert = typeof principals.$inferInsert;
@@ -128,10 +89,12 @@ export const roleAssignments = pgTable("role_assignments", {
   principalId: uuid("principal_id").notNull(),
   roleId: uuid("role_id").notNull(),
   assignedById: uuid("assigned_by_id"),
+  dynamicRoleId: text("dynamic_role_id"),
   startsAt: timestamp("starts_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }),
   revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "date" }),
 }, (t) => [
+  foreignKey({name:"assignment_dynamic_fk", columns:[t.organizationId,t.dynamicRoleId],foreignColumns:[organizationRole.organizationId,organizationRole.id]}).onDelete("restrict"),
   unique("role_assignments_org_id_uq").on(t.organizationId, t.id),
   unique("role_assignments_u1").on(t.organizationId, t.principalId, t.roleId),
   index("role_assignments_i1").on(t.organizationId, t.roleId, t.revokedAt),

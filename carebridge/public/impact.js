@@ -55,7 +55,7 @@ const steps=[
  ['Verify identity','Account holder','Register with an email and password, verify the address, then sign in. Better Auth checks the account and issues a session after any required second factor. A session identifies a user. Organization access is checked separately.',
  'user account verification session twoFactor',[], 'Sign-up creates a user and credential account. Verification marks the email verified. Sign-in creates a session. Configure verification and recovery email delivery before launch.'],
  ['Create organization','Trusted platform operator','A trusted operator verifies the organization and the first owner. Self-service organization creation is disabled. Create the organization and the verified user’s membership using a controlled setup job.',
- 'organization member orgSettings',[],'Create one membership per user and organization. Configure organization settings separately. Do not expose the setup job as an HTTP route.'],
+ 'organization member',[],'Create one membership per user and organization. Save legalName, displayName and company defaults directly on organization. Do not expose the setup job as an HTTP route.'],
  ['Activate first owner','Trusted platform operator','Run seedPolicy(orgId) to insert the default roles, permissions and grants. Run provision with bootstrapOwner enabled for the first verified owner. Record the operator and approval references.',
  'roles permissions rolePermissions principals roleAssignments member auditEvents',[],'The job activates the principal, assigns OWNER and sets member.role to owner. A second bootstrap is rejected. Owner transfer requires separate review.'],
  ['Invite a teammate','Owner or delegated admin','Select the organization, confirm the delegation limit and invite the intended email. Store the invitation with a neutral member role. The requested job role is a proposal until approved.',
@@ -64,8 +64,12 @@ const steps=[
  'user session invitation member',[],'Accepting creates the neutral membership and marks the invitation accepted. Resolve or create an invited principal in a controlled service before assigning a role.'],
  ['Assign role','Owner or delegated admin','Obtain independent approval, verify recent MFA and check the target membership. The controlled service validates the requested role and organization. An admin cannot promote themselves or grant owner.',
  'member principals roles roleAssignments auditEvents',['principals.assign_role','roles.grant_permission','roles.revoke_permission'],'For example, set member.role to coordinator and activate COORDINATOR for that principal in this organization. Revoke the old assignment. Only the owner can create roles or change role permissions. A grant specifies an action, record scope and visible fields. Custom grants require matching code permissions. Refresh sessions and cached access.'],
+ ['Create a custom role','Active owner','Create an intake role with leads.read. The approved provisioning job binds its ID to the sales template and sets member.role.',
+ 'organizationRole member roleAssignments roles',['ac.create','ac.update','principals.assign_role'],'Custom permissions can only narrow the approved CRM template.'],
+ ['Choose a team','Active owner','Create a team and add active staff. Assign leads to this team and explicitly approve TEAM scope for team-based reads.',
+ 'team teamMember leads session',['team.create','member.update','session.select_team'],'Selecting a team changes the session. The lead query checks actual membership.'],
  ['Check each request','NestJS guard and service','The frontend selects an organization and sends its ID with the session. The server verifies the user, matching membership, active principal and valid assignment. Both policies must grant the same action on the same role.',
- 'session user member principals roles roleAssignments rolePermissions permissions',['system.context','leads.read'],'Apply record scope and allowed fields before returning data. Missing authentication gives 401. A missing grant gives 403. Hide out-of-scope records where required. Recheck on every organization switch.'],
+ 'session user member organizationRole team teamMember principals roles roleAssignments rolePermissions permissions',['system.context','leads.read'],'Apply record scope and allowed fields before returning data. Missing authentication gives 401. A missing grant gives 403. Hide out-of-scope records where required. Recheck on every organization switch.'],
  ['Revoke access','Owner or delegated admin','Suspend the target principal and revoke their assignments in the selected organization. Audit the change, invalidate sessions and cached permissions, and refuse subsequent requests.',
  'principals roleAssignments auditEvents session',['principals.suspend'],'Keep historical membership and unrelated organization assignments. Require a fresh access check before returning any data.']
 ]
@@ -83,7 +87,7 @@ function flowExample(){
 }
 function flowPage(){
  const [title,actor,body,names,ops,note]=steps[flowIndex]
- const extra=flowIndex===0?`<code>POST /api/auth/sign-up/email</code><br><code>POST /api/auth/sign-in/email</code><h3>Account emails</h3>${notificationCards([cbImpact.verification,cbImpact.reset])}`:flowIndex===4?'<code>POST /api/auth/organization/accept-invitation</code>':flowIndex===6?'<code>X-Organization-Id: &lt;selected organization ID&gt;</code>':''
+ const extra=flowIndex===0?`<code>POST /api/auth/sign-up/email</code><br><code>POST /api/auth/sign-in/email</code><h3>Account emails</h3>${notificationCards([cbImpact.verification,cbImpact.reset])}`:flowIndex===4?'<code>POST /api/auth/organization/accept-invitation</code>':flowIndex===8?'<code>X-Organization-Id: &lt;selected organization ID&gt;</code>':''
  return head('Auth & organization access','Follow one account from sign-up to revocation. This walkthrough does not change accounts or send messages.', '<button class="btn primary" onclick="showOperation(\'principals.invite\')">Explore API effects</button>')+
  `<div class="bp-tabs">${bpTabs.map(([k,v])=>`<button class="${bpTab===k?'active':''}" onclick="bpSwitch('${k}')">${esc(v)}</button>`).join('')}</div>
  <div class="bp-workspace"><nav aria-label="Organization setup" class="bp-rail">${steps.map(([label,who],i)=>`<button class="bp-list-item ${i===flowIndex?'active':''}" onclick="flowStep(${i})"><b>${i+1}. ${label}</b><small>${who}</small></button>`).join('')}</nav>
@@ -108,3 +112,39 @@ if(location.hash==='#auth-flow'&&can('architecture')){bpTab='flow';goto('archite
 else if(location.hash==='#api-effects'&&can('architecture'))showImpactDirectory()
 else render()
 function showImpactDirectory(){noticeOnly=false;bpQuery='';bpGroup='All domains';bpMethod='All methods';bpRole='All roles';bpTab='api';bpEndpoint=bp.endpoints.findIndex(e=>e.permission==='principals.invite');goto('architecture')}
+
+// Browser-only preview. No request is sent and no real memberships are edited.
+const identityDemo={name:'intake',team:'UK enquiries',membership:true,active:true,allowed:true,assigned:false,scope:'TEAM',org:true}
+function openIdentity(){bpTab='identity';goto('architecture')}
+function identityRoute(i){noticeOnly=false;bpEndpoint=i;bpSwitch('api');document.getElementById('bp-detail')?.scrollIntoView({block:'nearest'})}
+function identityGuide(){
+ const v=identityDemo
+ const failure=!v.org?'This lead belongs to a different organisation.':!v.active?'The approved role assignment is inactive.':!v.allowed?'The custom role does not allow leads.read.':v.scope==='TEAM'&&!v.membership?'Alex is outside the team assigned to this enquiry.':v.scope==='ASSIGNED'&&!v.assigned?'The lead is not assigned directly to Alex.':''
+ const check=(field,label)=>`<label><input type="checkbox" ${v[field]?'checked':''} onchange="identityDemo.${field}=this.checked;render()"> ${esc(label)}</label>`
+ const link=(e,i)=>`<button class="bp-list-item" onclick="identityRoute(${i})"><small>${esc(e.method)} · ${esc(e.permission)}</small><b>${esc(e.path.split('/').pop())}</b></button>`
+ return `<div class="bp-setup-grid"><section class="bp-setup-card">
+ <div class="bp-kicker">Access simulator · CareBridge India</div>
+ <h2>Can Alex open Olivia’s enquiry?</h2>
+ <p>You are previewing a custom role based on Sales executive. Change the role or remove Alex from the team to check the result.</p>
+ <form class="auth-inputs" onsubmit="event.preventDefault();identityDemo.name=this.elements.namedItem('roleName').value;identityDemo.team=this.elements.namedItem('teamName').value;render()">
+ <label>Custom role<input name="roleName" pattern="[a-z][a-z0-9_]{0,40}" maxlength="41" required value="${esc(v.name)}"></label>
+ <label>Team assigned to the lead<input name="teamName" maxlength="45" required value="${esc(v.team)}"></label>
+ <button class="btn">Update example</button></form>
+ <h3>1. Company and role</h3><div class="fx-options">${check('org','Same active company')}${check('active','Active staff assignment')}${check('allowed',v.name+' can read leads')}</div>
+ <h3>2. Which leads can Alex see?</h3><div class="fx-options">
+ <select aria-label="Sales lead scope" onchange="identityDemo.scope=this.value;render()"><option value="ASSIGNED" ${v.scope==='ASSIGNED'?'selected':''}>Directly assigned · default</option><option value="TEAM" ${v.scope==='TEAM'?'selected':''}>Assigned to a team · optional</option></select>
+ ${check('membership','Member of '+v.team)}${check('assigned','Assigned directly to Alex')}</div>
+ <p class="fx-verdict ${failure?'fx-denied':''}" role="status"><strong>${failure?'Denied':'Allowed'}</strong> · ${esc(failure||'Alex has permission and the lead matches the approved scope.')}</p>
+ <p>This preview starts with optional team access. Selecting an active team alone grants no access. Changes last until you reload.</p>
+ <h3>Role request preview</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify({role:v.name,permission:v.allowed?{leads:['read']}:{}},null,2))}</pre>
+ <p>After approval, bind the new role ID to an active staff template. A custom role cannot exceed that template.</p>
+ ${tableLinks(['organization','organization_role','member','role_assignments','team','team_member','session','leads'])}
+ <div class="fx-options">${bpDownload('CareBridge-Access-Configuration.zip','Download configuration')}${bpDownload('openapi.json','OpenAPI JSON')}</div></section>
+ <section class="bp-setup-card"><div class="bp-kicker">API directory</div><h2>Manage roles and teams</h2>
+ <p>Only an active owner manages teams and custom roles in this setup. Staff may select their own team. Choose an operation to see its inputs, required access and affected tables.</p>
+ ${bp.endpoints.map((e,i)=>e.native||['principals.assign_role','leads.assign','leads.read'].includes(e.permission)&&!e.path.endsWith('{id}')?link(e,i):'').join('')}
+ </section></div>`
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#teams-roles'&&can('architecture'))openIdentity()})
+if(location.hash==='#teams-roles'&&can('architecture'))openIdentity()
+

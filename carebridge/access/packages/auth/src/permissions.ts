@@ -7,11 +7,6 @@ export const crmStatements = {
     "read",
     "update"
   ],
-  "departments": [
-    "read",
-    "create",
-    "update"
-  ],
   "principals": [
     "read",
     "invite",
@@ -280,11 +275,6 @@ export const grantsByRole = {
       "read",
       "update"
     ],
-    "departments": [
-      "read",
-      "create",
-      "update"
-    ],
     "principals": [
       "read",
       "invite",
@@ -436,11 +426,6 @@ export const grantsByRole = {
   "ADMIN": {
     "org_settings": [
       "read",
-      "update"
-    ],
-    "departments": [
-      "read",
-      "create",
       "update"
     ],
     "principals": [
@@ -1077,9 +1062,6 @@ export const grantsByRole = {
     ]
   },
   "COMPLIANCE_AUDITOR": {
-    "departments": [
-      "read"
-    ],
     "principals": [
       "read"
     ],
@@ -1269,11 +1251,11 @@ export const grantsByRole = {
   }
 } as const;
 
-// No implicit native invitation, member-management or organization-delete rights.
+// Native team membership needs member.update/delete. Block direct member management in the hook.
 // Use audited server-side provisioning. Unknown or unprovisioned members get no CRM permissions.
 export const organizationRoles = {
   member: ac.newRole({}),
-  owner: ac.newRole(grantsByRole.OWNER),
+  owner: ac.newRole({...grantsByRole.OWNER, ac:defaultStatements.ac,team:defaultStatements.team,member:["update","delete"]}),
   admin: ac.newRole(grantsByRole.ADMIN),
   crm_manager: ac.newRole(grantsByRole.CRM_MANAGER),
   sales_executive: ac.newRole(grantsByRole.SALES_EXECUTIVE),
@@ -1308,4 +1290,18 @@ export function matchesKind(kind: string, role: string) {
     case "REFERRAL_PARTNER": return kind === "REFERRAL";
     default: return kind === "STAFF";
   }
+}
+
+// A dynamic role narrows an approved staff template. Fail closed on missing or invalid bindings.
+export function allowsBoundGrant(memberRole:string, template:string, permission:string,
+ binding:string|null, name:string|null, json:string|null) {
+ if (!binding) return hasMatchingGrant(memberRole,template,permission);
+ if (!name || !json || !memberRole.split(",").map(x=>x.trim()).includes(name)
+   || Object.hasOwn(organizationRoles,name) || !Object.hasOwn(memberRoleByCode,template)
+   || ["OWNER","ADMIN","PATIENT","HOSPITAL_PARTNER","REFERRAL_PARTNER"].includes(template)) return false;
+ if (!hasMatchingGrant(memberRoleByCode[template as RoleCode],template,permission)) return false;
+ try {
+   const map=JSON.parse(json), [resource, action]=permission.split(".");
+   return !!map && Object.hasOwn(map,resource) && Array.isArray(map[resource]) && map[resource].includes(action);
+ } catch {return false}
 }

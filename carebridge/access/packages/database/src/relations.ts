@@ -3,18 +3,10 @@ import * as tables from "./schema/tables.js";
 
 // Query metadata is not authorization. Every query still requires tenant and scope checks.
 export const relations = defineRelations(tables, (r) => ({
-  orgSettings: {
-    organization: r.one.organization({ from: r.orgSettings.organizationId, to: r.organization.id }),
-  },
-  departments: {
-    organization: r.one.organization({ from: r.departments.organizationId, to: r.organization.id }),
-    principalsByDepartmentId: r.many.principals({ from: [r.departments.organizationId, r.departments.id], to: [r.principals.organizationId, r.principals.departmentId], alias: "principals_departmentId" }),
-  },
   principals: {
     organization: r.one.organization({ from: r.principals.organizationId, to: r.organization.id }),
     user: r.one.user({ from: r.principals.userId, to: r.user.id }),
     member: r.one.member({ from: r.principals.memberId, to: r.member.id }),
-    department: r.one.departments({ from: [r.principals.organizationId, r.principals.departmentId], to: [r.departments.organizationId, r.departments.id], alias: "principals_departmentId" }),
     roleAssignmentsByPrincipalId: r.many.roleAssignments({ from: [r.principals.organizationId, r.principals.id], to: [r.roleAssignments.organizationId, r.roleAssignments.principalId], alias: "roleAssignments_principalId" }),
     roleAssignmentsByAssignedById: r.many.roleAssignments({ from: [r.principals.organizationId, r.principals.id], to: [r.roleAssignments.organizationId, r.roleAssignments.assignedById], alias: "roleAssignments_assignedById" }),
     accessExceptionsByPrincipalId: r.many.accessExceptions({ from: [r.principals.organizationId, r.principals.id], to: [r.accessExceptions.organizationId, r.accessExceptions.principalId], alias: "accessExceptions_principalId" }),
@@ -74,6 +66,7 @@ export const relations = defineRelations(tables, (r) => ({
     permission: r.one.permissions({ from: [r.rolePermissions.organizationId, r.rolePermissions.permissionId], to: [r.permissions.organizationId, r.permissions.id], alias: "rolePermissions_permissionId" }),
   },
   roleAssignments: {
+    dynamicRole: r.one.organizationRole({from:[r.roleAssignments.organizationId,r.roleAssignments.dynamicRoleId],to:[r.organizationRole.organizationId,r.organizationRole.id]}),
     organization: r.one.organization({ from: r.roleAssignments.organizationId, to: r.organization.id }),
     principal: r.one.principals({ from: [r.roleAssignments.organizationId, r.roleAssignments.principalId], to: [r.principals.organizationId, r.principals.id], alias: "roleAssignments_principalId" }),
     role: r.one.roles({ from: [r.roleAssignments.organizationId, r.roleAssignments.roleId], to: [r.roles.organizationId, r.roles.id], alias: "roleAssignments_roleId" }),
@@ -149,6 +142,7 @@ export const relations = defineRelations(tables, (r) => ({
     commissionsByContractId: r.many.commissions({ from: [r.partnerContracts.organizationId, r.partnerContracts.id], to: [r.commissions.organizationId, r.commissions.contractId], alias: "commissions_contractId" }),
   },
   leads: {
+    assignedTeam: r.one.team({from:[r.leads.organizationId,r.leads.assignedTeamId],to:[r.team.organizationId,r.team.id]}),
     organization: r.one.organization({ from: r.leads.organizationId, to: r.organization.id }),
     referralPartner: r.one.partners({ from: [r.leads.organizationId, r.leads.referralPartnerId], to: [r.partners.organizationId, r.partners.id], alias: "leads_referralPartnerId" }),
     assignedTo: r.one.principals({ from: [r.leads.organizationId, r.leads.assignedToId], to: [r.principals.organizationId, r.principals.id], alias: "leads_assignedToId" }),
@@ -492,32 +486,112 @@ export const relations = defineRelations(tables, (r) => ({
     organization: r.one.organization({ from: r.exportJobs.organizationId, to: r.organization.id }),
     requestedBy: r.one.principals({ from: [r.exportJobs.organizationId, r.exportJobs.requestedById], to: [r.principals.organizationId, r.principals.id], alias: "exportJobs_requestedById" }),
   },
-  session: {
-    user: r.one.user({ from: r.session.userId, to: r.user.id, alias: "session_userId" }),
-  },
-  user: {
-    sessionByUserId: r.many.session({ from: r.user.id, to: r.session.userId, alias: "session_userId" }),
-    accountByUserId: r.many.account({ from: r.user.id, to: r.account.userId, alias: "account_userId" }),
-    memberByUserId: r.many.member({ from: r.user.id, to: r.member.userId, alias: "member_userId" }),
-    invitationByInviterId: r.many.invitation({ from: r.user.id, to: r.invitation.inviterId, alias: "invitation_inviterId" }),
-    twoFactorByUserId: r.many.twoFactor({ from: r.user.id, to: r.twoFactor.userId, alias: "twoFactor_userId" }),
-  },
-  account: {
-    user: r.one.user({ from: r.account.userId, to: r.user.id, alias: "account_userId" }),
-  },
-  member: {
-    organization: r.one.organization({ from: r.member.organizationId, to: r.organization.id, alias: "member_organizationId" }),
-    user: r.one.user({ from: r.member.userId, to: r.user.id, alias: "member_userId" }),
-  },
-  organization: {
-    memberByOrganizationId: r.many.member({ from: r.organization.id, to: r.member.organizationId, alias: "member_organizationId" }),
-    invitationByOrganizationId: r.many.invitation({ from: r.organization.id, to: r.invitation.organizationId, alias: "invitation_organizationId" }),
-  },
-  invitation: {
-    organization: r.one.organization({ from: r.invitation.organizationId, to: r.organization.id, alias: "invitation_organizationId" }),
-    inviter: r.one.user({ from: r.invitation.inviterId, to: r.user.id, alias: "invitation_inviterId" }),
-  },
-  twoFactor: {
-    user: r.one.user({ from: r.twoFactor.userId, to: r.user.id, alias: "twoFactor_userId" }),
-  },
+    user: {
+      sessions: r.many.session({
+        from: r.user.id,
+        to: r.session.userId,
+      }),
+      accounts: r.many.account({
+        from: r.user.id,
+        to: r.account.userId,
+      }),
+      teamMembers: r.many.teamMember({
+        from: r.user.id,
+        to: r.teamMember.userId,
+      }),
+      members: r.many.member({
+        from: r.user.id,
+        to: r.member.userId,
+      }),
+      invitations: r.many.invitation({
+        from: r.user.id,
+        to: r.invitation.inviterId,
+      }),
+      twoFactors: r.many.twoFactor({
+        from: r.user.id,
+        to: r.twoFactor.userId,
+      }),
+    },
+    session: {
+      user: r.one.user({
+        from: r.session.userId,
+        to: r.user.id,
+      }),
+    },
+    account: {
+      user: r.one.user({
+        from: r.account.userId,
+        to: r.user.id,
+      }),
+    },
+    organization: {
+      organizationRoles: r.many.organizationRole({
+        from: r.organization.id,
+        to: r.organizationRole.organizationId,
+      }),
+      teams: r.many.team({
+        from: r.organization.id,
+        to: r.team.organizationId,
+      }),
+      members: r.many.member({
+        from: r.organization.id,
+        to: r.member.organizationId,
+      }),
+      invitations: r.many.invitation({
+        from: r.organization.id,
+        to: r.invitation.organizationId,
+      }),
+    },
+    organizationRole: {
+      organization: r.one.organization({
+        from: r.organizationRole.organizationId,
+        to: r.organization.id,
+      }),
+    },
+    team: {
+      organization: r.one.organization({
+        from: r.team.organizationId,
+        to: r.organization.id,
+      }),
+      teamMembers: r.many.teamMember({
+        from: r.team.id,
+        to: r.teamMember.teamId,
+      }),
+    },
+    teamMember: {
+      team: r.one.team({
+        from: r.teamMember.teamId,
+        to: r.team.id,
+      }),
+      user: r.one.user({
+        from: r.teamMember.userId,
+        to: r.user.id,
+      }),
+    },
+    member: {
+      organization: r.one.organization({
+        from: r.member.organizationId,
+        to: r.organization.id,
+      }),
+      user: r.one.user({
+        from: r.member.userId,
+        to: r.user.id,
+      }),
+    },
+    invitation: {
+      organization: r.one.organization({
+        from: r.invitation.organizationId,
+        to: r.organization.id,
+      }),
+      user: r.one.user({
+        from: r.invitation.inviterId,
+        to: r.user.id,
+      }),
+    },
+    twoFactor: {
+      user: r.one.user({
+        from: r.twoFactor.userId,
+        to: r.user.id,
+      }),
+    },
 }));

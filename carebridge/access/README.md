@@ -1,7 +1,7 @@
 # Access revision • Start with docs/ACCESS.md
 
 # CareBridge — Drizzle RC & NestJS implementation blueprint
-**69 domain tables + 8 Better Auth scaffold tables · 37 Postgres enums · 202 proposed API operations · 15 role codes**
+**67 domain tables + 11 Better Auth tables · 37 Postgres enums · 211 API operations · 15 role codes**
 
 This independent implementation reference matches the CareBridge prototype. Tables, relations, indexes, tenant composite foreign keys, enums, TypeScript inferred types, permission seeds and design contracts are included. It is not a production-tested backend. The live CRM still runs with fictional browser-local data.
 
@@ -10,7 +10,7 @@ Next.js App Router → NestJS application API + Better Auth handler → Drizzle 
 Private object storage (R2/S3) for documents, with encrypted content and short-lived access. Worker processes outbox/jobs, gateway webhooks, email/WhatsApp, scan and exports. Do not put PHI/PII into logs, URLs, event payloads or public analytics. No card numbers or CVC stored.
 
 ## Workspace structure
-- packages/database/src/schema/auth.ts: 8-table **bootstrap example**, regenerate based on your installed Better Auth plugin versions before first migration.
+- packages/database/src/schema/auth.ts: 11-table schema with composite tenant keys, regenerate based on your installed Better Auth plugin versions before first migration.
 - packages/database/src/schema/enums.ts + access.ts, providers.ts, crm.ts, clinical.ts, finance.ts, travel.ts, operations.ts: domain pgTable definitions.
 - tables.ts / index.ts: explicit table exports and types. relations.ts uses defineRelations (RC/RQB v2). No legacy relations() imports.
 - packages/database/src/index.ts: node-postgres Pool + drizzle({ client: pool, relations }).
@@ -26,7 +26,7 @@ Private object storage (R2/S3) for documents, with encrypted content and short-l
 3. pnpm install. Alternatively from your database package:
    pnpm add drizzle-orm@rc pg
    pnpm add -D drizzle-kit@rc @types/pg
-4. pnpm auth:generate (or from packages/auth: pnpm dlx auth@latest generate --config ./src/auth.generate.ts --output ../database/src/schema/auth.ts --yes).
+4. pnpm auth:generate (or from packages/auth: pnpm dlx auth@latest generate --config ./src/auth.generate.ts --output ../database/auth.generated.ts --yes).
    Compare generated names and types with bootstrap fields. Preserve composite tenant relations and indexes. If CLI emits legacy relations, retain table definitions and remove generated legacy relation declarations where necessary; use our separate RC relations.ts. The CLI-only config avoids circular importing auth tables or domain DB before generation. If the installed adapter expects a different Drizzle RC range, pin a compatible stack and re-test. Never blindly apply auth schema over production.
 5. pnpm db:generate → inspect SQL, including foreign keys, check constraints, unique keys → pnpm db:migrate. Drizzle Kit manages migrations; do not use Better Auth migrate for this Drizzle adapter. Test from empty DB AND upgrade snapshot. Do not use push directly on production.
 6. pnpm typecheck. Add actual NestJS and Next.js app packages to your existing workspace; wire email delivery, auth mounting, DTOs and service implementations. Seed role policy only after organization creation, then provision owner out of band with MFA and a verified membership.

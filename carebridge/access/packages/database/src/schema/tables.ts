@@ -1,5 +1,5 @@
-export { user, session, account, verification, organization, member, invitation, twoFactor } from "./auth.js";
-export { orgSettings, departments, principals, roles, permissions, rolePermissions, roleAssignments, accessExceptions } from "./access.js";
+export { user, session, account, verification, organization, organizationRole, team, teamMember, member, invitation, twoFactor } from "./auth.js";
+export { principals, roles, permissions, rolePermissions, roleAssignments, accessExceptions } from "./access.js";
 export { partners, partnerMembers, hospitals, specialties, doctors, treatments, hospitalTreatments, partnerContracts } from "./providers.js";
 export { leads, leadActivities, patients, patientIdentities, patientPortalLinks, consents, cases, caseAssignments, caseStatusHistory, caseShares, followups } from "./crm.js";
 export { medicalReviews, appointments, documents, documentVersions, documentGrants, carePlans, careMilestones } from "./clinical.js";

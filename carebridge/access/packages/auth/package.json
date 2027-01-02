@@ -7,7 +7,7 @@
     "./permissions": "./src/permissions.ts"
   },
   "scripts": {
-    "auth:generate": "auth generate --config ./src/auth.generate.ts --output ../database/src/schema/auth.ts --yes",
+    "auth:generate": "auth generate --config ./src/auth.generate.ts --output ../database/auth.generated.ts --yes",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

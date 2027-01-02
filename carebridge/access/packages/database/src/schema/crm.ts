@@ -1,6 +1,6 @@
 import { pgTable, uuid, text, boolean, integer, date, timestamp, numeric, varchar, bigint, jsonb, unique, index, foreignKey, check } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import { organization, user, member } from "./auth.js";
+import { organization, user, member, team } from "./auth.js";
 import { caseAssignmentKindEnum, caseStatusEnum, channelEnum, consentStatusEnum, directionEnum, genderEnum, grantStatusEnum, leadSourceEnum, leadStatusEnum, priorityEnum, scopeEnum, taskStatusEnum } from "./enums.js";
 import { doctors, hospitals, partners, treatments } from "./providers.js";
 import { principals } from "./access.js";
@@ -11,6 +11,7 @@ export const leads = pgTable("leads", {
   organizationId: text("organization_id").notNull().references(() => organization.id, { onDelete: "restrict" }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  assignedTeamId: text("assigned_team_id"),
   leadNumber: text("lead_number").notNull(),
   name: text("name").notNull(),
   email: text("email"),
@@ -27,6 +28,8 @@ export const leads = pgTable("leads", {
   lostReason: text("lost_reason"),
   version: integer("version").notNull().default(0),
 }, (t) => [
+  foreignKey({name:"lead_team_fk",columns:[t.organizationId,t.assignedTeamId],foreignColumns:[team.organizationId,team.id]}).onDelete("restrict"),
+  index("lead_team_idx").on(t.organizationId,t.assignedTeamId),
   unique("leads_org_id_uq").on(t.organizationId, t.id),
   unique("leads_u1").on(t.organizationId, t.leadNumber),
   index("leads_i1").on(t.organizationId, t.status, t.assignedToId),

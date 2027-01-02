@@ -1,7 +1,7 @@
 import { Injectable, ForbiddenException, UnauthorizedException } from "@nestjs/common";
-import { hasMatchingGrant, matchesKind } from "@carebridge/auth/permissions";
+import { allowsBoundGrant, matchesKind } from "@carebridge/auth/permissions";
 import { auth } from "@carebridge/auth";
-import { db, member, principals, roles, roleAssignments, rolePermissions, permissions } from "@carebridge/database";
+import { db, organizationRole, member, principals, roles, roleAssignments, rolePermissions, permissions } from "@carebridge/database";
 import { fromNodeHeaders } from "better-auth/node";
 import { and, eq, gt, lte, isNull, or } from "drizzle-orm";
 import type { Request } from "express";
@@ -20,17 +20,18 @@ export class AccessContextService {
     const [identity] = await db.select({ id: principals.id, memberRole: member.role, kind: principals.kind }).from(principals)
       .innerJoin(member, and(eq(member.id, principals.memberId), eq(member.organizationId, orgId), eq(member.userId, authSession.user.id)))
       .where(and(eq(principals.organizationId, orgId), eq(principals.userId, authSession.user.id), eq(principals.status, "ACTIVE")));
-    if (!identity) throw new ForbiddenException();
+    if ((authSession.session as {activeOrganizationId?:string}).activeOrganizationId !== orgId || !identity) throw new ForbiddenException();
     const now = new Date();
-    const rows = await db.select({ roleId: roles.id, role: roles.code, scope: rolePermissions.scope, fieldPolicy: rolePermissions.fieldPolicy })
+    const rows = await db.select({ binding:roleAssignments.dynamicRoleId, name:organizationRole.role, json:organizationRole.permission, roleId: roles.id, role: roles.code, scope: rolePermissions.scope, fieldPolicy: rolePermissions.fieldPolicy })
       .from(roleAssignments)
+      .leftJoin(organizationRole,and(eq(organizationRole.organizationId,orgId),eq(organizationRole.id,roleAssignments.dynamicRoleId)))
       .innerJoin(roles, and(eq(roles.organizationId, orgId), eq(roles.id, roleAssignments.roleId), eq(roles.active, true)))
       .innerJoin(rolePermissions, and(eq(rolePermissions.organizationId, orgId), eq(rolePermissions.roleId, roles.id)))
       .innerJoin(permissions, and(eq(permissions.organizationId, orgId), eq(permissions.id, rolePermissions.permissionId), eq(permissions.code, permission)))
       .where(and(eq(roleAssignments.organizationId, orgId), eq(roleAssignments.principalId, identity.id),
         isNull(roleAssignments.revokedAt), lte(roleAssignments.startsAt, now), or(isNull(roleAssignments.expiresAt), gt(roleAssignments.expiresAt, now))));
     const grants = rows.filter(g => matchesKind(identity.kind, g.role)
-      && hasMatchingGrant(identity.memberRole, g.role, permission));
+      && allowsBoundGrant(identity.memberRole,g.role,permission,g.binding,g.name,g.json)).map(({roleId,role,scope,fieldPolicy})=>({roleId,role,scope,fieldPolicy}));
     if (!grants.length) throw new ForbiddenException();
     return { organizationId: orgId, userId: authSession.user.id, principalId: identity.id, grants };
   }

@@ -31,7 +31,7 @@
         "tags": [
           "Organization & access"
         ],
-        "summary": "Read orgSettings using explicit projection.",
+        "summary": "Read organization using explicit projection.",
         "description": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
         "x-permission": "org_settings.read",
         "x-roles": [
@@ -122,7 +122,7 @@
         "tags": [
           "Organization & access"
         ],
-        "summary": "Read orgSettings using explicit projection.",
+        "summary": "Read organization using explicit projection.",
         "description": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
         "x-permission": "org_settings.read",
         "x-roles": [
@@ -189,7 +189,7 @@
         "tags": [
           "Organization & access"
         ],
-        "summary": "Update orgSettings using explicit projection.",
+        "summary": "Update organization using explicit projection.",
         "description": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
         "x-permission": "org_settings.update",
         "x-roles": [
@@ -268,354 +268,6 @@
                   },
                   "quoteValidityDays": {
                     "type": "integer"
-                  }
-                },
-                "additionalProperties": false,
-                "required": []
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/departments": {
-      "get": {
-        "operationId": "departments_read_4",
-        "tags": [
-          "Organization & access"
-        ],
-        "summary": "Read departments using explicit projection.",
-        "description": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
-        "x-permission": "departments.read",
-        "x-roles": [
-          "OWNER",
-          "ADMIN",
-          "COMPLIANCE_AUDITOR"
-        ],
-        "x-record-scopes": {
-          "OWNER": "ORGANIZATION",
-          "ADMIN": "METADATA",
-          "COMPLIANCE_AUDITOR": "METADATA"
-        },
-        "parameters": [
-          {
-            "name": "cursor",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "X-Organization-Id",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Selection only; server validates session membership."
-          }
-        ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200: scoped DTO list + opaque nextCursor"
-          },
-          "400": {
-            "description": "Invalid input"
-          },
-          "401": {
-            "description": "Unauthenticated"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Missing or concealed"
-          },
-          "409": {
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Invalid workflow state"
-          },
-          "429": {
-            "description": "Rate limited"
-          }
-        }
-      },
-      "post": {
-        "operationId": "departments_create_6",
-        "tags": [
-          "Organization & access"
-        ],
-        "summary": "Create departments using explicit projection.",
-        "description": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
-        "x-permission": "departments.create",
-        "x-roles": [
-          "OWNER",
-          "ADMIN"
-        ],
-        "x-record-scopes": {
-          "OWNER": "ORGANIZATION",
-          "ADMIN": "METADATA"
-        },
-        "parameters": [
-          {
-            "name": "X-Organization-Id",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Selection only; server validates session membership."
-          },
-          {
-            "name": "Idempotency-Key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "maxLength": 128
-            }
-          }
-        ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "201: created scoped DTO"
-          },
-          "400": {
-            "description": "Invalid input"
-          },
-          "401": {
-            "description": "Unauthenticated"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Missing or concealed"
-          },
-          "409": {
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Invalid workflow state"
-          },
-          "429": {
-            "description": "Rate limited"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "code": {
-                    "type": "string"
-                  },
-                  "active": {
-                    "type": "boolean"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "name",
-                  "code"
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/departments/{id}": {
-      "get": {
-        "operationId": "departments_read_5",
-        "tags": [
-          "Organization & access"
-        ],
-        "summary": "Read departments using explicit projection.",
-        "description": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
-        "x-permission": "departments.read",
-        "x-roles": [
-          "OWNER",
-          "ADMIN",
-          "COMPLIANCE_AUDITOR"
-        ],
-        "x-record-scopes": {
-          "OWNER": "ORGANIZATION",
-          "ADMIN": "METADATA",
-          "COMPLIANCE_AUDITOR": "METADATA"
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "X-Organization-Id",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Selection only; server validates session membership."
-          }
-        ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200: scoped response DTO"
-          },
-          "400": {
-            "description": "Invalid input"
-          },
-          "401": {
-            "description": "Unauthenticated"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Missing or concealed"
-          },
-          "409": {
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Invalid workflow state"
-          },
-          "429": {
-            "description": "Rate limited"
-          }
-        }
-      },
-      "patch": {
-        "operationId": "departments_update_7",
-        "tags": [
-          "Organization & access"
-        ],
-        "summary": "Update departments using explicit projection.",
-        "description": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
-        "x-permission": "departments.update",
-        "x-roles": [
-          "OWNER",
-          "ADMIN"
-        ],
-        "x-record-scopes": {
-          "OWNER": "ORGANIZATION",
-          "ADMIN": "METADATA"
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "X-Organization-Id",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Selection only; server validates session membership."
-          }
-        ],
-        "security": [
-          {
-            "sessionCookie": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200: updated scoped DTO"
-          },
-          "400": {
-            "description": "Invalid input"
-          },
-          "401": {
-            "description": "Unauthenticated"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Missing or concealed"
-          },
-          "409": {
-            "description": "Conflict"
-          },
-          "422": {
-            "description": "Invalid workflow state"
-          },
-          "429": {
-            "description": "Rate limited"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "code": {
-                    "type": "string"
-                  },
-                  "active": {
-                    "type": "boolean"
                   }
                 },
                 "additionalProperties": false,
@@ -867,7 +519,7 @@
                 "properties": {
                   "email": {},
                   "roleCode": {},
-                  "departmentId": {
+                  "teamId": {
                     "type": "string",
                     "format": "uuid"
                   }
@@ -1062,7 +714,10 @@
                 "type": "object",
                 "properties": {
                   "roleId": {},
-                  "expiresAt": {}
+                  "expiresAt": {},
+                  "dynamicRoleId": {
+                    "type": "string"
+                  }
                 },
                 "additionalProperties": false,
                 "required": [
@@ -4414,7 +4069,10 @@
                     "type": "string",
                     "format": "uuid"
                   },
-                  "reason": {}
+                  "reason": {},
+                  "assignedTeamId": {
+                    "type": "string"
+                  }
                 },
                 "additionalProperties": false,
                 "required": [
@@ -6312,7 +5970,7 @@
         "tags": [
           "CRM & patient journey"
         ],
-        "summary": "Verify assignee department and active principal; audit assignment.",
+        "summary": "Verify assignee team and active principal; audit assignment.",
         "description": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
         "x-permission": "cases.assign",
         "x-roles": [
@@ -18951,6 +18609,612 @@
                   "startsAt",
                   "expiresAt"
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/create-team": {
+      "post": {
+        "operationId": "create-team",
+        "summary": "Create a group inside the active organisation.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "team.create",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/update-team": {
+      "post": {
+        "operationId": "update-team",
+        "summary": "Change the team name using data.name.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "team.update",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "teamId",
+                  "data"
+                ],
+                "properties": {
+                  "teamId": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/remove-team": {
+      "post": {
+        "operationId": "remove-team",
+        "summary": "Reassign leads first. Removing a team removes its memberships.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "team.delete",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "teamId"
+                ],
+                "properties": {
+                  "teamId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/list-teams": {
+      "get": {
+        "operationId": "list-teams",
+        "summary": "List teams for this organisation.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "team.list",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/auth/organization/list-team-members": {
+      "get": {
+        "operationId": "list-team-members",
+        "summary": "See who belongs to a team.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "team.roster",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "teamId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/auth/organization/add-team-member": {
+      "post": {
+        "operationId": "add-team-member",
+        "summary": "Add an active staff member. This does not add a role.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "member.update",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "teamId",
+                  "userId"
+                ],
+                "properties": {
+                  "teamId": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/remove-team-member": {
+      "post": {
+        "operationId": "remove-team-member",
+        "summary": "Remove team access while keeping company membership.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "member.delete",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "teamId",
+                  "userId"
+                ],
+                "properties": {
+                  "teamId": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/set-active-team": {
+      "post": {
+        "operationId": "set-active-team",
+        "summary": "Select one of your own teams or clear the selection with null.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "session.select_team",
+        "x-roles": [
+          "OWNER",
+          "ADMIN",
+          "CRM_MANAGER",
+          "SALES_EXECUTIVE",
+          "COORDINATOR",
+          "MEDICAL_REVIEWER",
+          "TRAVEL_COORDINATOR",
+          "FINANCE_OFFICER",
+          "FINANCE_MANAGER",
+          "PARTNER_MANAGER",
+          "PATIENT_SUPPORT",
+          "COMPLIANCE_AUDITOR"
+        ],
+        "x-record-scopes": {
+          "OWNER": "SELF",
+          "ADMIN": "SELF",
+          "CRM_MANAGER": "SELF",
+          "SALES_EXECUTIVE": "SELF",
+          "COORDINATOR": "SELF",
+          "MEDICAL_REVIEWER": "SELF",
+          "TRAVEL_COORDINATOR": "SELF",
+          "FINANCE_OFFICER": "SELF",
+          "FINANCE_MANAGER": "SELF",
+          "PARTNER_MANAGER": "SELF",
+          "PATIENT_SUPPORT": "SELF",
+          "COMPLIANCE_AUDITOR": "SELF"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "teamId"
+                ],
+                "properties": {
+                  "teamId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/create-role": {
+      "post": {
+        "operationId": "create-role",
+        "summary": "Create a named permission map. Example: role intake, permission {\"leads\":[\"read\"]}.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "ac.create",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "permission"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "permission": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/get-role": {
+      "get": {
+        "operationId": "get-role",
+        "summary": "Read a custom role by ID.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "ac.read",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "roleId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/auth/organization/list-roles": {
+      "get": {
+        "operationId": "list-roles",
+        "summary": "List custom roles for the active company.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "ac.read",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/auth/organization/update-role": {
+      "post": {
+        "operationId": "update-role",
+        "summary": "Edit data.permission. To rename, create a replacement and rebind staff.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "ac.update",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "roleId",
+                  "data"
+                ],
+                "properties": {
+                  "roleId": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/organization/delete-role": {
+      "post": {
+        "operationId": "delete-role",
+        "summary": "Remove an unused role. Referenced roles are protected.",
+        "tags": [
+          "Better Auth · Teams and roles"
+        ],
+        "x-permission": "ac.delete",
+        "x-roles": [
+          "OWNER"
+        ],
+        "x-record-scopes": {
+          "OWNER": "ORGANIZATION"
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 · Better Auth response"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "roleId"
+                ],
+                "properties": {
+                  "roleId": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }

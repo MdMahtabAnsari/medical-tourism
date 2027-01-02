@@ -10,7 +10,7 @@ for(const e of endpoints){
  assert(x)
  const writes=[...x.insert,...x.update,...x.remove,...x.conditional]
  if(e.method==='GET')assert.equal(writes.length+x.templates.length,0)
- else assert(writes.includes('audit_events'))
+ else if(e.native)assert(writes.includes(tables.find(t=>t.name===e.table).sql));else assert(writes.includes('audit_events'))
  for(const name of [...writes,...x.read,...x.guard])assert(tables.some(t=>t.sql===name),name)
  for(const n of x.templates)assert(n.email&&n.subject&&n.to&&n.when&&n.message&&x.insert.includes('outbox_events'))
 }

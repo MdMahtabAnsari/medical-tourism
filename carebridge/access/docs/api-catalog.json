@@ -3,7 +3,7 @@
     "method": "GET",
     "path": "/api/v1/settings",
     "group": "Organization & access",
-    "table": "orgSettings",
+    "table": "organization",
     "permission": "org_settings.read",
     "roles": [
       "OWNER",
@@ -20,7 +20,7 @@
       "q",
       "status"
     ],
-    "description": "Read orgSettings using explicit projection.",
+    "description": "Read company settings using explicit projection.",
     "response": "200: scoped DTO list + opaque nextCursor",
     "workflow": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
     "idempotency": false,
@@ -30,7 +30,7 @@
     "method": "GET",
     "path": "/api/v1/settings/{id}",
     "group": "Organization & access",
-    "table": "orgSettings",
+    "table": "organization",
     "permission": "org_settings.read",
     "roles": [
       "OWNER",
@@ -42,7 +42,7 @@
     },
     "request": [],
     "query": [],
-    "description": "Read orgSettings using explicit projection.",
+    "description": "Read company settings using explicit projection.",
     "response": "200: scoped response DTO",
     "workflow": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
     "idempotency": false,
@@ -52,7 +52,7 @@
     "method": "PATCH",
     "path": "/api/v1/settings/{id}",
     "group": "Organization & access",
-    "table": "orgSettings",
+    "table": "organization",
     "permission": "org_settings.update",
     "roles": [
       "OWNER",
@@ -85,136 +85,7 @@
       }
     ],
     "query": [],
-    "description": "Update orgSettings using explicit projection.",
-    "response": "200: updated scoped DTO",
-    "workflow": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
-    "idempotency": false,
-    "errors": "400 invalid DTO; 401 unauthenticated; 403 forbidden; 404 concealed missing/out-of-scope; 409 conflict; 422 invalid state; 429 rate limited"
-  },
-  {
-    "method": "GET",
-    "path": "/api/v1/departments",
-    "group": "Organization & access",
-    "table": "departments",
-    "permission": "departments.read",
-    "roles": [
-      "OWNER",
-      "ADMIN",
-      "COMPLIANCE_AUDITOR"
-    ],
-    "scopes": {
-      "OWNER": "ORGANIZATION",
-      "ADMIN": "METADATA",
-      "COMPLIANCE_AUDITOR": "METADATA"
-    },
-    "request": [],
-    "query": [
-      "cursor",
-      "limit",
-      "q",
-      "status"
-    ],
-    "description": "Read departments using explicit projection.",
-    "response": "200: scoped DTO list + opaque nextCursor",
-    "workflow": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
-    "idempotency": false,
-    "errors": "400 invalid DTO; 401 unauthenticated; 403 forbidden; 404 concealed missing/out-of-scope; 409 conflict; 422 invalid state; 429 rate limited"
-  },
-  {
-    "method": "GET",
-    "path": "/api/v1/departments/{id}",
-    "group": "Organization & access",
-    "table": "departments",
-    "permission": "departments.read",
-    "roles": [
-      "OWNER",
-      "ADMIN",
-      "COMPLIANCE_AUDITOR"
-    ],
-    "scopes": {
-      "OWNER": "ORGANIZATION",
-      "ADMIN": "METADATA",
-      "COMPLIANCE_AUDITOR": "METADATA"
-    },
-    "request": [],
-    "query": [],
-    "description": "Read departments using explicit projection.",
-    "response": "200: scoped response DTO",
-    "workflow": "Validate session, organization membership, RBAC, record scope, field projection. Deny by default.",
-    "idempotency": false,
-    "errors": "400 invalid DTO; 401 unauthenticated; 403 forbidden; 404 concealed missing/out-of-scope; 409 conflict; 422 invalid state; 429 rate limited"
-  },
-  {
-    "method": "POST",
-    "path": "/api/v1/departments",
-    "group": "Organization & access",
-    "table": "departments",
-    "permission": "departments.create",
-    "roles": [
-      "OWNER",
-      "ADMIN"
-    ],
-    "scopes": {
-      "OWNER": "ORGANIZATION",
-      "ADMIN": "METADATA"
-    },
-    "request": [
-      {
-        "name": "name",
-        "type": "text",
-        "required": true
-      },
-      {
-        "name": "code",
-        "type": "text",
-        "required": true
-      },
-      {
-        "name": "active",
-        "type": "bool",
-        "required": false
-      }
-    ],
-    "query": [],
-    "description": "Create departments using explicit projection.",
-    "response": "201: created scoped DTO",
-    "workflow": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
-    "idempotency": true,
-    "errors": "400 invalid DTO; 401 unauthenticated; 403 forbidden; 404 concealed missing/out-of-scope; 409 conflict; 422 invalid state; 429 rate limited"
-  },
-  {
-    "method": "PATCH",
-    "path": "/api/v1/departments/{id}",
-    "group": "Organization & access",
-    "table": "departments",
-    "permission": "departments.update",
-    "roles": [
-      "OWNER",
-      "ADMIN"
-    ],
-    "scopes": {
-      "OWNER": "ORGANIZATION",
-      "ADMIN": "METADATA"
-    },
-    "request": [
-      {
-        "name": "name",
-        "type": "text",
-        "required": false
-      },
-      {
-        "name": "code",
-        "type": "text",
-        "required": false
-      },
-      {
-        "name": "active",
-        "type": "bool",
-        "required": false
-      }
-    ],
-    "query": [],
-    "description": "Update departments using explicit projection.",
+    "description": "Update company settings using explicit projection.",
     "response": "200: updated scoped DTO",
     "workflow": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
     "idempotency": false,
@@ -299,8 +170,8 @@
         "required": true
       },
       {
-        "name": "departmentId",
-        "type": "@departments",
+        "name": "teamId",
+        "type": "text",
         "required": false
       }
     ],
@@ -362,6 +233,11 @@
       {
         "name": "expiresAt",
         "type": "action-specific",
+        "required": false
+      },
+      {
+        "name": "dynamicRoleId",
+        "type": "text",
         "required": false
       }
     ],
@@ -1755,6 +1631,11 @@
         "name": "reason",
         "type": "action-specific",
         "required": true
+      },
+      {
+        "name": "assignedTeamId",
+        "type": "text",
+        "required": false
       }
     ],
     "query": [],
@@ -2509,7 +2390,7 @@
       }
     ],
     "query": [],
-    "description": "Verify assignee department and active principal; audit assignment.",
+    "description": "Verify assignee team and active principal; audit assignment.",
     "response": "200: updated scoped DTO",
     "workflow": "Validate DTO and all target relationships within organization; authorize mutation; audit changes in transaction.",
     "idempotency": true,
@@ -7534,5 +7415,383 @@
     "workflow": "Require an approved case-share grant, match patient and consent, activate document grant only after separate field-level authorization; audit.",
     "idempotency": true,
     "errors": "400 invalid DTO; 401 unauthenticated; 403 forbidden; 404 concealed missing/out-of-scope; 409 conflict; 422 invalid state; 429 rate limited"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/create-team",
+    "group": "Better Auth · Teams and roles",
+    "table": "team",
+    "permission": "team.create",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Create a group inside the active organisation.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "insert"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/update-team",
+    "group": "Better Auth · Teams and roles",
+    "table": "team",
+    "permission": "team.update",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "teamId",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "data",
+        "type": "object",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Change the team name using data.name.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/remove-team",
+    "group": "Better Auth · Teams and roles",
+    "table": "team",
+    "permission": "team.delete",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "teamId",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Reassign leads first. Removing a team removes its memberships.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "remove"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/organization/list-teams",
+    "group": "Better Auth · Teams and roles",
+    "table": "team",
+    "permission": "team.list",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [],
+    "query": [],
+    "description": "List teams for this organisation.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/organization/list-team-members",
+    "group": "Better Auth · Teams and roles",
+    "table": "teamMember",
+    "permission": "team.roster",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [],
+    "query": [
+      "teamId"
+    ],
+    "description": "See who belongs to a team.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/add-team-member",
+    "group": "Better Auth · Teams and roles",
+    "table": "teamMember",
+    "permission": "member.update",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "teamId",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "userId",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Add an active staff member. This does not add a role.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "insert"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/remove-team-member",
+    "group": "Better Auth · Teams and roles",
+    "table": "teamMember",
+    "permission": "member.delete",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "teamId",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "userId",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Remove team access while keeping company membership.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "remove"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/set-active-team",
+    "group": "Better Auth · Teams and roles",
+    "table": "session",
+    "permission": "session.select_team",
+    "roles": [
+      "OWNER",
+      "ADMIN",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PARTNER_MANAGER",
+      "PATIENT_SUPPORT",
+      "COMPLIANCE_AUDITOR"
+    ],
+    "scopes": {
+      "OWNER": "SELF",
+      "ADMIN": "SELF",
+      "CRM_MANAGER": "SELF",
+      "SALES_EXECUTIVE": "SELF",
+      "COORDINATOR": "SELF",
+      "MEDICAL_REVIEWER": "SELF",
+      "TRAVEL_COORDINATOR": "SELF",
+      "FINANCE_OFFICER": "SELF",
+      "FINANCE_MANAGER": "SELF",
+      "PARTNER_MANAGER": "SELF",
+      "PATIENT_SUPPORT": "SELF",
+      "COMPLIANCE_AUDITOR": "SELF"
+    },
+    "request": [
+      {
+        "name": "teamId",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Select one of your own teams or clear the selection with null.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Check current team membership.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/create-role",
+    "group": "Better Auth · Teams and roles",
+    "table": "organizationRole",
+    "permission": "ac.create",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "role",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "permission",
+        "type": "object",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Create a named permission map. Example: role intake, permission {\"leads\":[\"read\"]}.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "insert"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/organization/get-role",
+    "group": "Better Auth · Teams and roles",
+    "table": "organizationRole",
+    "permission": "ac.read",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [],
+    "query": [
+      "roleId"
+    ],
+    "description": "Read a custom role by ID.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/organization/list-roles",
+    "group": "Better Auth · Teams and roles",
+    "table": "organizationRole",
+    "permission": "ac.read",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [],
+    "query": [],
+    "description": "List custom roles for the active company.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/update-role",
+    "group": "Better Auth · Teams and roles",
+    "table": "organizationRole",
+    "permission": "ac.update",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "roleId",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "data",
+        "type": "object",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Edit data.permission. To rename, create a replacement and rebind staff.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/organization/delete-role",
+    "group": "Better Auth · Teams and roles",
+    "table": "organizationRole",
+    "permission": "ac.delete",
+    "roles": [
+      "OWNER"
+    ],
+    "scopes": {
+      "OWNER": "ORGANIZATION"
+    },
+    "request": [
+      {
+        "name": "roleId",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "query": [],
+    "description": "Remove an unused role. Referenced roles are protected.",
+    "response": "200 · Better Auth response",
+    "workflow": "Verified staff session and matching active organisation. Only an active owner can manage roles and teams.",
+    "idempotency": false,
+    "errors": "400 invalid input · 401 session required · 403 access denied",
+    "native": "remove"
   }
 ]

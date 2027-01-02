@@ -38,41 +38,6 @@ export const policy = [
   },
   {
     "role": "OWNER",
-    "permission": "departments.read",
-    "scope": "ORGANIZATION"
-  },
-  {
-    "role": "ADMIN",
-    "permission": "departments.read",
-    "scope": "METADATA"
-  },
-  {
-    "role": "COMPLIANCE_AUDITOR",
-    "permission": "departments.read",
-    "scope": "METADATA"
-  },
-  {
-    "role": "OWNER",
-    "permission": "departments.create",
-    "scope": "ORGANIZATION"
-  },
-  {
-    "role": "ADMIN",
-    "permission": "departments.create",
-    "scope": "METADATA"
-  },
-  {
-    "role": "OWNER",
-    "permission": "departments.update",
-    "scope": "ORGANIZATION"
-  },
-  {
-    "role": "ADMIN",
-    "permission": "departments.update",
-    "scope": "METADATA"
-  },
-  {
-    "role": "OWNER",
     "permission": "principals.read",
     "scope": "ORGANIZATION"
   },

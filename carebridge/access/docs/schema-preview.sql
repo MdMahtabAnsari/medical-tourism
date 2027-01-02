@@ -75,13 +75,12 @@ CREATE TABLE "account" (
 	"access_token" text,
 	"refresh_token" text,
 	"id_token" text,
-	"access_token_expires_at" timestamp with time zone,
-	"refresh_token_expires_at" timestamp with time zone,
+	"access_token_expires_at" timestamp,
+	"refresh_token_expires_at" timestamp,
 	"scope" text,
 	"password" text,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "account_provider_account_uq" UNIQUE("provider_id","account_id")
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "appointments" (
@@ -355,18 +354,6 @@ CREATE TABLE "conversations" (
 	CONSTRAINT "conversations_org_id_uq" UNIQUE("organization_id","id")
 );
 --> statement-breakpoint
-CREATE TABLE "departments" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-	"organization_id" text NOT NULL,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"name" text NOT NULL,
-	"code" text NOT NULL,
-	"active" boolean DEFAULT true NOT NULL,
-	CONSTRAINT "departments_org_id_uq" UNIQUE("organization_id","id"),
-	CONSTRAINT "departments_u1" UNIQUE("organization_id","code")
-);
---> statement-breakpoint
 CREATE TABLE "doctors" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 	"organization_id" text NOT NULL,
@@ -619,10 +606,11 @@ CREATE TABLE "invitation" (
 	"organization_id" text NOT NULL,
 	"email" text NOT NULL,
 	"role" text,
+	"team_id" text,
 	"status" text DEFAULT 'pending' NOT NULL,
-	"expires_at" timestamp with time zone NOT NULL,
-	"inviter_id" text NOT NULL,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+	"expires_at" timestamp NOT NULL,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"inviter_id" text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "invoice_items" (
@@ -691,6 +679,7 @@ CREATE TABLE "leads" (
 	"organization_id" text NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"assigned_team_id" text,
 	"lead_number" text NOT NULL,
 	"name" text NOT NULL,
 	"email" text,
@@ -732,8 +721,9 @@ CREATE TABLE "member" (
 	"organization_id" text NOT NULL,
 	"user_id" text NOT NULL,
 	"role" text DEFAULT 'member' NOT NULL,
-	"created_at" timestamp with time zone NOT NULL,
-	CONSTRAINT "member_org_user_uq" UNIQUE("organization_id","user_id")
+	"created_at" timestamp NOT NULL,
+	CONSTRAINT "member_organizationId_userId_uq" UNIQUE("organization_id","user_id"),
+	CONSTRAINT "member_organizationId_userId_id_uq" UNIQUE("organization_id","user_id","id")
 );
 --> statement-breakpoint
 CREATE TABLE "message_attachments" (
@@ -778,30 +768,33 @@ CREATE TABLE "notifications" (
 	CONSTRAINT "notifications_org_id_uq" UNIQUE("organization_id","id")
 );
 --> statement-breakpoint
-CREATE TABLE "org_settings" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-	"organization_id" text NOT NULL CONSTRAINT "org_settings_u1" UNIQUE,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"legal_name" text NOT NULL,
-	"display_name" text NOT NULL,
-	"base_currency" varchar(3) DEFAULT 'USD' NOT NULL,
-	"timezone" text DEFAULT 'Asia/Kolkata' NOT NULL,
-	"default_locale" text DEFAULT 'en' NOT NULL,
-	"next_case_sequence" integer DEFAULT 1 NOT NULL,
-	"quote_validity_days" integer DEFAULT 14 NOT NULL,
-	CONSTRAINT "org_settings_org_id_uq" UNIQUE("organization_id","id"),
-	CONSTRAINT "org_settings_c1" CHECK ("next_case_sequence" > 0),
-	CONSTRAINT "org_settings_c2" CHECK ("quote_validity_days" > 0)
-);
---> statement-breakpoint
 CREATE TABLE "organization" (
 	"id" text PRIMARY KEY,
 	"name" text NOT NULL,
-	"slug" text NOT NULL CONSTRAINT "organization_slug_uq" UNIQUE,
+	"slug" text NOT NULL UNIQUE,
 	"logo" text,
-	"created_at" timestamp with time zone NOT NULL,
-	"metadata" text
+	"created_at" timestamp NOT NULL,
+	"metadata" text,
+	"legal_name" text NOT NULL,
+	"display_name" text NOT NULL,
+	"base_currency" text DEFAULT 'USD' NOT NULL,
+	"timezone" text DEFAULT 'UTC' NOT NULL,
+	"default_locale" text DEFAULT 'en' NOT NULL,
+	"next_case_sequence" integer DEFAULT 1 NOT NULL,
+	"quote_validity_days" integer DEFAULT 14 NOT NULL,
+	CONSTRAINT "positive_counter" CHECK ("next_case_sequence" > 0),
+	CONSTRAINT "positive_validity" CHECK ("quote_validity_days" > 0)
+);
+--> statement-breakpoint
+CREATE TABLE "organization_role" (
+	"id" text PRIMARY KEY,
+	"organization_id" text NOT NULL,
+	"role" text NOT NULL,
+	"permission" text NOT NULL,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp,
+	CONSTRAINT "organizationRole_organizationId_id_uq" UNIQUE("organization_id","id"),
+	CONSTRAINT "organizationRole_organizationId_role_uq" UNIQUE("organization_id","role")
 );
 --> statement-breakpoint
 CREATE TABLE "outbox_events" (
@@ -981,7 +974,6 @@ CREATE TABLE "principals" (
 	"member_id" text,
 	"kind" "principal_kind_enum" NOT NULL,
 	"status" "principal_status_enum" DEFAULT 'INVITED'::"principal_status_enum" NOT NULL,
-	"department_id" uuid,
 	"display_name" text NOT NULL,
 	CONSTRAINT "principals_org_id_uq" UNIQUE("organization_id","id"),
 	CONSTRAINT "principals_u1" UNIQUE("organization_id","user_id"),
@@ -1096,6 +1088,7 @@ CREATE TABLE "role_assignments" (
 	"principal_id" uuid NOT NULL,
 	"role_id" uuid NOT NULL,
 	"assigned_by_id" uuid,
+	"dynamic_role_id" text,
 	"starts_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"expires_at" timestamp with time zone,
 	"revoked_at" timestamp with time zone,
@@ -1132,14 +1125,16 @@ CREATE TABLE "roles" (
 --> statement-breakpoint
 CREATE TABLE "session" (
 	"id" text PRIMARY KEY,
-	"token" text NOT NULL CONSTRAINT "session_token_uq" UNIQUE,
-	"expires_at" timestamp with time zone NOT NULL,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"expires_at" timestamp NOT NULL,
+	"token" text NOT NULL UNIQUE,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp NOT NULL,
 	"ip_address" text,
 	"user_agent" text,
 	"user_id" text NOT NULL,
-	"active_organization_id" text
+	"active_organization_id" text,
+	"active_team_id" text,
+	"impersonated_by" text
 );
 --> statement-breakpoint
 CREATE TABLE "settlement_items" (
@@ -1183,6 +1178,25 @@ CREATE TABLE "tasks" (
 	"status" "task_status_enum" DEFAULT 'OPEN'::"task_status_enum" NOT NULL,
 	"completed_at" timestamp with time zone,
 	CONSTRAINT "tasks_org_id_uq" UNIQUE("organization_id","id")
+);
+--> statement-breakpoint
+CREATE TABLE "team" (
+	"id" text PRIMARY KEY,
+	"name" text NOT NULL,
+	"member_count" integer DEFAULT 0 NOT NULL,
+	"organization_id" text NOT NULL,
+	"created_at" timestamp NOT NULL,
+	"updated_at" timestamp,
+	CONSTRAINT "team_organizationId_id_uq" UNIQUE("organization_id","id")
+);
+--> statement-breakpoint
+CREATE TABLE "team_member" (
+	"id" text PRIMARY KEY,
+	"team_id" text NOT NULL,
+	"user_id" text NOT NULL,
+	"membership_key" text UNIQUE,
+	"created_at" timestamp,
+	CONSTRAINT "teamMember_teamId_userId_uq" UNIQUE("team_id","user_id")
 );
 --> statement-breakpoint
 CREATE TABLE "transfers" (
@@ -1242,32 +1256,41 @@ CREATE TABLE "treatments" (
 --> statement-breakpoint
 CREATE TABLE "two_factor" (
 	"id" text PRIMARY KEY,
-	"user_id" text NOT NULL CONSTRAINT "two_factor_user_id_uq" UNIQUE,
 	"secret" text NOT NULL,
 	"backup_codes" text NOT NULL,
-	"verified" boolean DEFAULT false NOT NULL,
-	"failed_verification_count" integer DEFAULT 0 NOT NULL,
-	"locked_until" timestamp with time zone
+	"user_id" text NOT NULL,
+	"verified" boolean DEFAULT true,
+	"failed_verification_count" integer DEFAULT 0,
+	"locked_until" timestamp
 );
 --> statement-breakpoint
 CREATE TABLE "user" (
 	"id" text PRIMARY KEY,
 	"name" text NOT NULL,
-	"email" text NOT NULL CONSTRAINT "user_email_uq" UNIQUE,
+	"email" text NOT NULL UNIQUE,
 	"email_verified" boolean DEFAULT false NOT NULL,
 	"image" text,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"two_factor_enabled" boolean DEFAULT false
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp DEFAULT now() NOT NULL,
+	"is_anonymous" boolean DEFAULT false,
+	"phone_number" text UNIQUE,
+	"phone_number_verified" boolean,
+	"two_factor_enabled" boolean DEFAULT false,
+	"username" text UNIQUE,
+	"display_username" text,
+	"role" text,
+	"banned" boolean DEFAULT false,
+	"ban_reason" text,
+	"ban_expires" timestamp
 );
 --> statement-breakpoint
 CREATE TABLE "verification" (
 	"id" text PRIMARY KEY,
 	"identifier" text NOT NULL,
 	"value" text NOT NULL,
-	"expires_at" timestamp with time zone NOT NULL,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+	"expires_at" timestamp NOT NULL,
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "visas" (
@@ -1311,7 +1334,7 @@ CREATE INDEX "access_exceptions_permission_id_idx" ON "access_exceptions" ("orga
 CREATE INDEX "access_logs_i1" ON "access_logs" ("organization_id","case_id","happened_at");--> statement-breakpoint
 CREATE INDEX "access_logs_i2" ON "access_logs" ("organization_id","actor_id","happened_at");--> statement-breakpoint
 CREATE INDEX "access_logs_i3" ON "access_logs" ("organization_id","document_id");--> statement-breakpoint
-CREATE INDEX "account_user_id_idx" ON "account" ("user_id");--> statement-breakpoint
+CREATE INDEX "account_userId_idx" ON "account" ("user_id");--> statement-breakpoint
 CREATE INDEX "appointments_i1" ON "appointments" ("organization_id","case_id","starts_at");--> statement-breakpoint
 CREATE INDEX "appointments_i2" ON "appointments" ("organization_id","doctor_id","starts_at");--> statement-breakpoint
 CREATE INDEX "appointments_i3" ON "appointments" ("organization_id","status");--> statement-breakpoint
@@ -1396,14 +1419,15 @@ CREATE INDEX "incidents_case_id_idx" ON "incidents" ("organization_id","case_id"
 CREATE INDEX "incidents_reported_by_id_idx" ON "incidents" ("organization_id","reported_by_id");--> statement-breakpoint
 CREATE INDEX "interpreters_i1" ON "interpreters" ("organization_id","case_id","starts_at");--> statement-breakpoint
 CREATE INDEX "interpreters_provider_id_idx" ON "interpreters" ("organization_id","provider_id");--> statement-breakpoint
-CREATE INDEX "invitation_organization_id_idx" ON "invitation" ("organization_id");--> statement-breakpoint
-CREATE INDEX "invitation_inviter_id_idx" ON "invitation" ("inviter_id");--> statement-breakpoint
+CREATE INDEX "invitation_organizationId_idx" ON "invitation" ("organization_id");--> statement-breakpoint
+CREATE INDEX "invitation_email_idx" ON "invitation" ("email");--> statement-breakpoint
 CREATE INDEX "invoice_items_i1" ON "invoice_items" ("organization_id","invoice_id");--> statement-breakpoint
 CREATE INDEX "invoices_i1" ON "invoices" ("organization_id","case_id","status");--> statement-breakpoint
 CREATE INDEX "invoices_i2" ON "invoices" ("organization_id","due_date");--> statement-breakpoint
 CREATE INDEX "invoices_quote_id_idx" ON "invoices" ("organization_id","quote_id");--> statement-breakpoint
 CREATE INDEX "lead_activities_i1" ON "lead_activities" ("organization_id","lead_id","occurred_at");--> statement-breakpoint
 CREATE INDEX "lead_activities_actor_id_idx" ON "lead_activities" ("organization_id","actor_id");--> statement-breakpoint
+CREATE INDEX "lead_team_idx" ON "leads" ("organization_id","assigned_team_id");--> statement-breakpoint
 CREATE INDEX "leads_i1" ON "leads" ("organization_id","status","assigned_to_id");--> statement-breakpoint
 CREATE INDEX "leads_i2" ON "leads" ("organization_id","next_followup_at");--> statement-breakpoint
 CREATE INDEX "leads_i3" ON "leads" ("organization_id","referral_partner_id");--> statement-breakpoint
@@ -1412,13 +1436,15 @@ CREATE INDEX "leads_requested_treatment_id_idx" ON "leads" ("organization_id","r
 CREATE INDEX "medical_reviews_i1" ON "medical_reviews" ("organization_id","case_id","status");--> statement-breakpoint
 CREATE INDEX "medical_reviews_i2" ON "medical_reviews" ("organization_id","reviewer_id","status");--> statement-breakpoint
 CREATE INDEX "medical_reviews_doctor_id_idx" ON "medical_reviews" ("organization_id","doctor_id");--> statement-breakpoint
-CREATE INDEX "member_organization_id_idx" ON "member" ("organization_id");--> statement-breakpoint
-CREATE INDEX "member_user_id_idx" ON "member" ("user_id");--> statement-breakpoint
+CREATE INDEX "member_organizationId_idx" ON "member" ("organization_id");--> statement-breakpoint
+CREATE INDEX "member_userId_idx" ON "member" ("user_id");--> statement-breakpoint
 CREATE INDEX "message_attachments_i1" ON "message_attachments" ("organization_id","document_id");--> statement-breakpoint
 CREATE INDEX "messages_i1" ON "messages" ("organization_id","conversation_id","created_at");--> statement-breakpoint
 CREATE INDEX "messages_i2" ON "messages" ("organization_id","status");--> statement-breakpoint
 CREATE INDEX "messages_sender_id_idx" ON "messages" ("organization_id","sender_id");--> statement-breakpoint
 CREATE INDEX "notifications_i1" ON "notifications" ("organization_id","principal_id","read_at","created_at");--> statement-breakpoint
+CREATE INDEX "organizationRole_organizationId_idx" ON "organization_role" ("organization_id");--> statement-breakpoint
+CREATE INDEX "organizationRole_role_idx" ON "organization_role" ("role");--> statement-breakpoint
 CREATE INDEX "outbox_events_i1" ON "outbox_events" ("organization_id","status","available_at");--> statement-breakpoint
 CREATE INDEX "partner_contracts_i1" ON "partner_contracts" ("organization_id","partner_id","active");--> statement-breakpoint
 CREATE INDEX "partner_members_i1" ON "partner_members" ("organization_id","principal_id");--> statement-breakpoint
@@ -1433,7 +1459,7 @@ CREATE INDEX "payments_i1" ON "payments" ("organization_id","case_id","status");
 CREATE INDEX "payments_i2" ON "payments" ("organization_id","received_at");--> statement-breakpoint
 CREATE INDEX "payments_recorded_by_id_idx" ON "payments" ("organization_id","recorded_by_id");--> statement-breakpoint
 CREATE INDEX "permissions_i1" ON "permissions" ("organization_id","resource","action");--> statement-breakpoint
-CREATE INDEX "principals_i1" ON "principals" ("organization_id","department_id","status");--> statement-breakpoint
+CREATE INDEX "principals_i1" ON "principals" ("organization_id","status");--> statement-breakpoint
 CREATE INDEX "quote_events_i1" ON "quote_events" ("organization_id","quote_id","occurred_at");--> statement-breakpoint
 CREATE INDEX "quote_events_actor_id_idx" ON "quote_events" ("organization_id","actor_id");--> statement-breakpoint
 CREATE INDEX "quote_items_i1" ON "quote_items" ("organization_id","quote_id");--> statement-breakpoint
@@ -1450,12 +1476,15 @@ CREATE INDEX "refunds_approved_by_id_idx" ON "refunds" ("organization_id","appro
 CREATE INDEX "role_assignments_i1" ON "role_assignments" ("organization_id","role_id","revoked_at");--> statement-breakpoint
 CREATE INDEX "role_assignments_assigned_by_id_idx" ON "role_assignments" ("organization_id","assigned_by_id");--> statement-breakpoint
 CREATE INDEX "role_permissions_i1" ON "role_permissions" ("organization_id","permission_id");--> statement-breakpoint
-CREATE INDEX "session_user_id_idx" ON "session" ("user_id");--> statement-breakpoint
+CREATE INDEX "session_userId_idx" ON "session" ("user_id");--> statement-breakpoint
 CREATE INDEX "settlement_items_i1" ON "settlement_items" ("organization_id","settlement_id");--> statement-breakpoint
 CREATE INDEX "tasks_i1" ON "tasks" ("organization_id","assigned_to_id","status","due_at");--> statement-breakpoint
 CREATE INDEX "tasks_i2" ON "tasks" ("organization_id","case_id");--> statement-breakpoint
 CREATE INDEX "tasks_lead_id_idx" ON "tasks" ("organization_id","lead_id");--> statement-breakpoint
 CREATE INDEX "tasks_created_by_id_idx" ON "tasks" ("organization_id","created_by_id");--> statement-breakpoint
+CREATE INDEX "team_organizationId_idx" ON "team" ("organization_id");--> statement-breakpoint
+CREATE INDEX "teamMember_teamId_idx" ON "team_member" ("team_id");--> statement-breakpoint
+CREATE INDEX "teamMember_userId_idx" ON "team_member" ("user_id");--> statement-breakpoint
 CREATE INDEX "transfers_i1" ON "transfers" ("organization_id","case_id","status");--> statement-breakpoint
 CREATE INDEX "transfers_i2" ON "transfers" ("organization_id","scheduled_at");--> statement-breakpoint
 CREATE INDEX "transfers_provider_id_idx" ON "transfers" ("organization_id","provider_id");--> statement-breakpoint
@@ -1463,7 +1492,8 @@ CREATE INDEX "travel_bookings_i1" ON "travel_bookings" ("organization_id","case_
 CREATE INDEX "travel_bookings_i2" ON "travel_bookings" ("organization_id","depart_at");--> statement-breakpoint
 CREATE INDEX "travel_bookings_provider_id_idx" ON "travel_bookings" ("organization_id","provider_id");--> statement-breakpoint
 CREATE INDEX "treatments_i1" ON "treatments" ("organization_id","specialty_id");--> statement-breakpoint
-CREATE INDEX "two_factor_user_id_idx" ON "two_factor" ("user_id");--> statement-breakpoint
+CREATE INDEX "twoFactor_secret_idx" ON "two_factor" ("secret");--> statement-breakpoint
+CREATE INDEX "twoFactor_userId_idx" ON "two_factor" ("user_id");--> statement-breakpoint
 CREATE INDEX "verification_identifier_idx" ON "verification" ("identifier");--> statement-breakpoint
 CREATE INDEX "visas_i1" ON "visas" ("organization_id","case_id","status");--> statement-breakpoint
 CREATE INDEX "webhook_events_i1" ON "webhook_events" ("organization_id","status","received_at");--> statement-breakpoint
@@ -1540,7 +1570,6 @@ ALTER TABLE "conversations" ADD CONSTRAINT "conversations_organization_id_organi
 ALTER TABLE "conversations" ADD CONSTRAINT "conversations_case_id_fk" FOREIGN KEY ("organization_id","case_id") REFERENCES "cases"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "conversations" ADD CONSTRAINT "conversations_lead_id_fk" FOREIGN KEY ("organization_id","lead_id") REFERENCES "leads"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "conversations" ADD CONSTRAINT "conversations_created_by_id_fk" FOREIGN KEY ("organization_id","created_by_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
-ALTER TABLE "departments" ADD CONSTRAINT "departments_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "doctors" ADD CONSTRAINT "doctors_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "doctors" ADD CONSTRAINT "doctors_hospital_id_fk" FOREIGN KEY ("organization_id","hospital_id") REFERENCES "hospitals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "doctors" ADD CONSTRAINT "doctors_specialty_id_fk" FOREIGN KEY ("organization_id","specialty_id") REFERENCES "specialties"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
@@ -1594,6 +1623,7 @@ ALTER TABLE "lead_activities" ADD CONSTRAINT "lead_activities_organization_id_or
 ALTER TABLE "lead_activities" ADD CONSTRAINT "lead_activities_lead_id_fk" FOREIGN KEY ("organization_id","lead_id") REFERENCES "leads"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "lead_activities" ADD CONSTRAINT "lead_activities_actor_id_fk" FOREIGN KEY ("organization_id","actor_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "leads" ADD CONSTRAINT "leads_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "leads" ADD CONSTRAINT "lead_team_fk" FOREIGN KEY ("organization_id","assigned_team_id") REFERENCES "team"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "leads" ADD CONSTRAINT "leads_referral_partner_id_fk" FOREIGN KEY ("organization_id","referral_partner_id") REFERENCES "partners"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "leads" ADD CONSTRAINT "leads_assigned_to_id_fk" FOREIGN KEY ("organization_id","assigned_to_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "leads" ADD CONSTRAINT "leads_requested_treatment_id_fk" FOREIGN KEY ("organization_id","requested_treatment_id") REFERENCES "treatments"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
@@ -1611,7 +1641,7 @@ ALTER TABLE "messages" ADD CONSTRAINT "messages_conversation_id_fk" FOREIGN KEY 
 ALTER TABLE "messages" ADD CONSTRAINT "messages_sender_id_fk" FOREIGN KEY ("organization_id","sender_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_principal_id_fk" FOREIGN KEY ("organization_id","principal_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
-ALTER TABLE "org_settings" ADD CONSTRAINT "org_settings_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "organization_role" ADD CONSTRAINT "organization_role_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "outbox_events" ADD CONSTRAINT "outbox_events_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "partner_contracts" ADD CONSTRAINT "partner_contracts_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "partner_contracts" ADD CONSTRAINT "partner_contracts_partner_id_fk" FOREIGN KEY ("organization_id","partner_id") REFERENCES "partners"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
@@ -1636,7 +1666,7 @@ ALTER TABLE "permissions" ADD CONSTRAINT "permissions_organization_id_organizati
 ALTER TABLE "principals" ADD CONSTRAINT "principals_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "principals" ADD CONSTRAINT "principals_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "principals" ADD CONSTRAINT "principals_member_id_member_id_fkey" FOREIGN KEY ("member_id") REFERENCES "member"("id") ON DELETE RESTRICT;--> statement-breakpoint
-ALTER TABLE "principals" ADD CONSTRAINT "principals_department_id_fk" FOREIGN KEY ("organization_id","department_id") REFERENCES "departments"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "principals" ADD CONSTRAINT "principal_membership_fk" FOREIGN KEY ("organization_id","user_id","member_id") REFERENCES "member"("organization_id","user_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "quote_events" ADD CONSTRAINT "quote_events_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "quote_events" ADD CONSTRAINT "quote_events_quote_id_fk" FOREIGN KEY ("organization_id","quote_id") REFERENCES "quotes"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "quote_events" ADD CONSTRAINT "quote_events_actor_id_fk" FOREIGN KEY ("organization_id","actor_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
@@ -1656,6 +1686,7 @@ ALTER TABLE "refunds" ADD CONSTRAINT "refunds_payment_id_fk" FOREIGN KEY ("organ
 ALTER TABLE "refunds" ADD CONSTRAINT "refunds_requested_by_id_fk" FOREIGN KEY ("organization_id","requested_by_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "refunds" ADD CONSTRAINT "refunds_approved_by_id_fk" FOREIGN KEY ("organization_id","approved_by_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "role_assignments" ADD CONSTRAINT "role_assignments_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "role_assignments" ADD CONSTRAINT "assignment_dynamic_fk" FOREIGN KEY ("organization_id","dynamic_role_id") REFERENCES "organization_role"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "role_assignments" ADD CONSTRAINT "role_assignments_principal_id_fk" FOREIGN KEY ("organization_id","principal_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "role_assignments" ADD CONSTRAINT "role_assignments_role_id_fk" FOREIGN KEY ("organization_id","role_id") REFERENCES "roles"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "role_assignments" ADD CONSTRAINT "role_assignments_assigned_by_id_fk" FOREIGN KEY ("organization_id","assigned_by_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
@@ -1673,6 +1704,9 @@ ALTER TABLE "tasks" ADD CONSTRAINT "tasks_case_id_fk" FOREIGN KEY ("organization
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_lead_id_fk" FOREIGN KEY ("organization_id","lead_id") REFERENCES "leads"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_assigned_to_id_fk" FOREIGN KEY ("organization_id","assigned_to_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "tasks" ADD CONSTRAINT "tasks_created_by_id_fk" FOREIGN KEY ("organization_id","created_by_id") REFERENCES "principals"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "team" ADD CONSTRAINT "team_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "team_member" ADD CONSTRAINT "team_member_team_id_team_id_fkey" FOREIGN KEY ("team_id") REFERENCES "team"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "team_member" ADD CONSTRAINT "team_member_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "transfers" ADD CONSTRAINT "transfers_organization_id_organization_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organization"("id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "transfers" ADD CONSTRAINT "transfers_case_id_fk" FOREIGN KEY ("organization_id","case_id") REFERENCES "cases"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
 ALTER TABLE "transfers" ADD CONSTRAINT "transfers_provider_id_fk" FOREIGN KEY ("organization_id","provider_id") REFERENCES "partners"("organization_id","id") ON DELETE RESTRICT;--> statement-breakpoint
