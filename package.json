@@ -7,7 +7,11 @@
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "turbo format",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "crm": "node carebridge/scripts/start.cjs",
+    "crm:test": "node carebridge/scripts/test.cjs",
+    "crm:build": "node carebridge/scripts/start.cjs --build",
+    "crm:full": "node carebridge/scripts/start.cjs --full"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",

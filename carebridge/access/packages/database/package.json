@@ -1,0 +1,27 @@
+{
+  "name": "@carebridge/database",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./auth-schema": "./src/schema/auth.ts",
+    "./seed-policy": "./src/seed-policy.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:check": "drizzle-kit check",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6",
+    "pg": "^8.0.0",
+    "dotenv": "18.0.10"
+  },
+  "devDependencies": {
+    "drizzle-kit": "1.0.0-rc.6",
+    "@types/pg": "^8.0.0"
+  }
+}

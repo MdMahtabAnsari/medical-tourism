@@ -1,0 +1,24 @@
+{
+  "name": "@carebridge/auth",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/auth.ts",
+    "./permissions": "./src/permissions.ts"
+  },
+  "scripts": {
+    "auth:generate": "auth generate --config ./src/auth.generate.ts --output ../database/src/schema/auth.ts --yes",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-auth": "1.7.32",
+    "@carebridge/database": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.6",
+    "pg": "^8.0.0",
+    "dotenv": "18.0.10"
+  },
+  "devDependencies": {
+    "auth": "latest",
+    "@types/pg": "^8.0.0"
+  }
+}

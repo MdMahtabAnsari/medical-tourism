@@ -1,0 +1,33 @@
+{
+  "name": "carebridge-blueprint",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:generate": "pnpm --filter @carebridge/database db:generate",
+    "db:migrate": "pnpm --filter @carebridge/database db:migrate",
+    "auth:generate": "pnpm --filter @carebridge/auth auth:generate",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/permissions.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "5.9"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@types/express": "^5.0.6",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "better-auth": "1.7.32",
+    "dotenv": "18.0.10",
+    "drizzle-kit": "1.0.0-rc.6",
+    "drizzle-orm": "1.0.0-rc.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "@carebridge/auth": "workspace:*",
+    "@carebridge/database": "workspace:*"
+  }
+}

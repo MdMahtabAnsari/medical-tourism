@@ -1,0 +1,1841 @@
+[
+  {
+    "slug": "leads",
+    "title": "Enquiries & leads",
+    "description": "Capture, qualify and convert international patient enquiries.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "country",
+        "label": "Country"
+      },
+      {
+        "key": "treatment",
+        "label": "Treatment"
+      },
+      {
+        "key": "source",
+        "label": "Source"
+      },
+      {
+        "key": "coordinator",
+        "label": "Coordinator"
+      },
+      {
+        "key": "priority",
+        "label": "Priority",
+        "kind": "status"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      },
+      {
+        "key": "created",
+        "label": "Created"
+      }
+    ],
+    "rows": [
+      {
+        "id": "LD-2401",
+        "name": "Isabella Clark",
+        "country": "United States",
+        "treatment": "Knee replacement",
+        "source": "Website",
+        "coordinator": "Sarah Mitchell",
+        "priority": "High",
+        "status": "New",
+        "created": "2026-12-31"
+      },
+      {
+        "id": "LD-2402",
+        "name": "William Evans",
+        "country": "United Kingdom",
+        "treatment": "Spine consultation",
+        "source": "Referral",
+        "coordinator": "Arjun Mehta",
+        "priority": "Medium",
+        "status": "Contacted",
+        "created": "2026-12-30"
+      },
+      {
+        "id": "LD-2403",
+        "name": "Emily Martin",
+        "country": "Canada",
+        "treatment": "Dental implants",
+        "source": "Google Ads",
+        "coordinator": "Priya Sharma",
+        "priority": "High",
+        "status": "Qualified",
+        "created": "2026-12-29"
+      },
+      {
+        "id": "LD-2404",
+        "name": "Alexander Brown",
+        "country": "Australia",
+        "treatment": "Cardiac evaluation",
+        "source": "Website",
+        "coordinator": "Arjun Mehta",
+        "priority": "High",
+        "status": "Medical review",
+        "created": "2026-12-27"
+      },
+      {
+        "id": "LD-2405",
+        "name": "Amelia Fischer",
+        "country": "Germany",
+        "treatment": "Ophthalmology",
+        "source": "Partner referral",
+        "coordinator": "Daniel Brooks",
+        "priority": "Medium",
+        "status": "Qualified",
+        "created": "2026-12-25"
+      },
+      {
+        "id": "LD-2406",
+        "name": "Benjamin Scott",
+        "country": "United States",
+        "treatment": "Hair restoration",
+        "source": "Website",
+        "coordinator": "Priya Sharma",
+        "priority": "Low",
+        "status": "New",
+        "created": "2026-12-31"
+      },
+      {
+        "id": "LD-2407",
+        "name": "Grace Taylor",
+        "country": "United Kingdom",
+        "treatment": "Fertility consultation",
+        "source": "Referral",
+        "coordinator": "Sarah Mitchell",
+        "priority": "Medium",
+        "status": "Contacted",
+        "created": "2026-12-28"
+      },
+      {
+        "id": "LD-2408",
+        "name": "Henry Davis",
+        "country": "Canada",
+        "treatment": "Hip replacement",
+        "source": "Partner referral",
+        "coordinator": "Sarah Mitchell",
+        "priority": "Low",
+        "status": "Converted",
+        "created": "2026-12-20"
+      }
+    ],
+    "api": "/api/v1/leads",
+    "permission": "leads.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "REFERRAL_PARTNER"
+    ]
+  },
+  {
+    "slug": "patients",
+    "title": "Patients",
+    "description": "Manage patient profiles, consent, case histories and care journeys.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "country",
+        "label": "Country"
+      },
+      {
+        "key": "treatment",
+        "label": "Treatment"
+      },
+      {
+        "key": "hospital",
+        "label": "Hospital"
+      },
+      {
+        "key": "coordinator",
+        "label": "Coordinator"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      },
+      {
+        "key": "priority",
+        "label": "Priority",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "PT-1001",
+        "name": "Emma Wilson",
+        "country": "United Kingdom",
+        "treatment": "Knee replacement",
+        "hospital": "Meridian International Hospital",
+        "coordinator": "Sarah Mitchell",
+        "status": "Pre-travel",
+        "priority": "High"
+      },
+      {
+        "id": "PT-1002",
+        "name": "Michael Carter",
+        "country": "United States",
+        "treatment": "Cardiac evaluation",
+        "hospital": "Noble Heart Institute",
+        "coordinator": "Arjun Mehta",
+        "status": "In treatment",
+        "priority": "High"
+      },
+      {
+        "id": "PT-1003",
+        "name": "Olivia Bennett",
+        "country": "Canada",
+        "treatment": "Dental implants",
+        "hospital": "Harbor Dental Centre",
+        "coordinator": "Priya Sharma",
+        "status": "Quotations",
+        "priority": "Medium"
+      },
+      {
+        "id": "PT-1004",
+        "name": "James Thompson",
+        "country": "Australia",
+        "treatment": "Hip replacement",
+        "hospital": "Meridian International Hospital",
+        "coordinator": "Sarah Mitchell",
+        "status": "Recovery",
+        "priority": "Medium"
+      },
+      {
+        "id": "PT-1005",
+        "name": "Sophie M\u00fcller",
+        "country": "Germany",
+        "treatment": "Fertility consultation",
+        "hospital": "Bloom Women\u2019s Centre",
+        "coordinator": "Daniel Brooks",
+        "status": "Medical review",
+        "priority": "Medium"
+      },
+      {
+        "id": "PT-1006",
+        "name": "Noah Williams",
+        "country": "United States",
+        "treatment": "Bariatric consultation",
+        "hospital": "Meridian International Hospital",
+        "coordinator": "Arjun Mehta",
+        "status": "Booking",
+        "priority": "Low"
+      },
+      {
+        "id": "PT-1007",
+        "name": "Charlotte Dubois",
+        "country": "France",
+        "treatment": "Ophthalmology",
+        "hospital": "Clearview Eye Hospital",
+        "coordinator": "Daniel Brooks",
+        "status": "Post-care",
+        "priority": "Low"
+      },
+      {
+        "id": "PT-1008",
+        "name": "Liam Murphy",
+        "country": "Ireland",
+        "treatment": "Dental implants",
+        "hospital": "Harbor Dental Centre",
+        "coordinator": "Priya Sharma",
+        "status": "Completed",
+        "priority": "Low"
+      }
+    ],
+    "api": "/api/v1/patients",
+    "permission": "patients.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PATIENT_SUPPORT",
+      "HOSPITAL_PARTNER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "cases",
+    "title": "Treatment cases",
+    "description": "Coordinate each treatment episode across clinical, travel and care teams.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "id",
+        "label": "Reference"
+      },
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "treatment",
+        "label": "Treatment"
+      },
+      {
+        "key": "hospital",
+        "label": "Hospital"
+      },
+      {
+        "key": "doctor",
+        "label": "Doctor"
+      },
+      {
+        "key": "coordinator",
+        "label": "Coordinator"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      },
+      {
+        "key": "priority",
+        "label": "Priority",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "CS-3101",
+        "name": "Emma Wilson",
+        "treatment": "Knee replacement",
+        "hospital": "Meridian International Hospital",
+        "doctor": "Dr. Ananya Rao",
+        "coordinator": "Sarah Mitchell",
+        "status": "Pre-travel",
+        "priority": "High"
+      },
+      {
+        "id": "CS-3102",
+        "name": "Michael Carter",
+        "treatment": "Cardiac evaluation",
+        "hospital": "Noble Heart Institute",
+        "doctor": "Dr. Vivek Shah",
+        "coordinator": "Arjun Mehta",
+        "status": "In treatment",
+        "priority": "High"
+      },
+      {
+        "id": "CS-3103",
+        "name": "Olivia Bennett",
+        "treatment": "Dental implants",
+        "hospital": "Harbor Dental Centre",
+        "doctor": "Dr. Nisha Patel",
+        "coordinator": "Priya Sharma",
+        "status": "Quotations",
+        "priority": "Medium"
+      },
+      {
+        "id": "CS-3104",
+        "name": "James Thompson",
+        "treatment": "Hip replacement",
+        "hospital": "Meridian International Hospital",
+        "doctor": "Dr. Ananya Rao",
+        "coordinator": "Sarah Mitchell",
+        "status": "Recovery",
+        "priority": "Medium"
+      },
+      {
+        "id": "CS-3105",
+        "name": "Sophie M\u00fcller",
+        "treatment": "Fertility consultation",
+        "hospital": "Bloom Women\u2019s Centre",
+        "doctor": "Dr. Meera Sethi",
+        "coordinator": "Daniel Brooks",
+        "status": "Medical review",
+        "priority": "Medium"
+      },
+      {
+        "id": "CS-3106",
+        "name": "Noah Williams",
+        "treatment": "Bariatric consultation",
+        "hospital": "Meridian International Hospital",
+        "doctor": "Dr. Aisha Khan",
+        "coordinator": "Arjun Mehta",
+        "status": "Booking",
+        "priority": "Low"
+      },
+      {
+        "id": "CS-3107",
+        "name": "Charlotte Dubois",
+        "treatment": "Ophthalmology",
+        "hospital": "Clearview Eye Hospital",
+        "doctor": "Dr. Kiran Das",
+        "coordinator": "Daniel Brooks",
+        "status": "Post-care",
+        "priority": "Low"
+      },
+      {
+        "id": "CS-3108",
+        "name": "Liam Murphy",
+        "treatment": "Dental implants",
+        "hospital": "Harbor Dental Centre",
+        "doctor": "Dr. Nisha Patel",
+        "coordinator": "Priya Sharma",
+        "status": "Completed",
+        "priority": "Low"
+      }
+    ],
+    "api": "/api/v1/cases",
+    "permission": "cases.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "PATIENT_SUPPORT",
+      "HOSPITAL_PARTNER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "quotes",
+    "title": "Quotations",
+    "description": "Build itemized multi-currency treatment and service estimates.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "id",
+        "label": "Reference"
+      },
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "hospital",
+        "label": "Hospital"
+      },
+      {
+        "key": "treatment",
+        "label": "Treatment"
+      },
+      {
+        "key": "total",
+        "label": "Total estimate",
+        "kind": "number"
+      },
+      {
+        "key": "validUntil",
+        "label": "Valid until"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "QT-501",
+        "name": "Emma Wilson",
+        "hospital": "Meridian International Hospital",
+        "treatment": "Knee replacement",
+        "total": "$7,970",
+        "validUntil": "2027-01-15",
+        "status": "Accepted"
+      },
+      {
+        "id": "QT-502",
+        "name": "Olivia Bennett",
+        "hospital": "Harbor Dental Centre",
+        "treatment": "Dental implants",
+        "total": "$3,520",
+        "validUntil": "2027-01-12",
+        "status": "Sent"
+      },
+      {
+        "id": "QT-503",
+        "name": "Noah Williams",
+        "hospital": "Meridian International Hospital",
+        "treatment": "Bariatric consultation",
+        "total": "$1,190",
+        "validUntil": "2027-01-10",
+        "status": "Accepted"
+      },
+      {
+        "id": "QT-504",
+        "name": "Sophie M\u00fcller",
+        "hospital": "Bloom Women\u2019s Centre",
+        "treatment": "Fertility consultation",
+        "total": "\u20ac1,130",
+        "validUntil": "2027-01-20",
+        "status": "Draft"
+      }
+    ],
+    "api": "/api/v1/quotes",
+    "permission": "quotes.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "COORDINATOR",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "HOSPITAL_PARTNER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "appointments",
+    "title": "Appointments",
+    "description": "Schedule provider consultations, admissions and follow-ups.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "time",
+        "label": "Time (IST)"
+      },
+      {
+        "key": "doctor",
+        "label": "Doctor"
+      },
+      {
+        "key": "hospital",
+        "label": "Hospital"
+      },
+      {
+        "key": "location",
+        "label": "Location"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "AP-101",
+        "name": "Emma Wilson",
+        "type": "Pre-travel consultation",
+        "date": "2027-01-04",
+        "time": "10:00",
+        "doctor": "Dr. Ananya Rao",
+        "hospital": "Meridian International Hospital",
+        "location": "Video call",
+        "status": "Confirmed"
+      },
+      {
+        "id": "AP-102",
+        "name": "Michael Carter",
+        "type": "Hospital review",
+        "date": "2026-12-31",
+        "time": "11:30",
+        "doctor": "Dr. Vivek Shah",
+        "hospital": "Noble Heart Institute",
+        "location": "In person",
+        "status": "Confirmed"
+      },
+      {
+        "id": "AP-103",
+        "name": "Olivia Bennett",
+        "type": "Online second opinion",
+        "date": "2027-01-05",
+        "time": "09:00",
+        "doctor": "Dr. Nisha Patel",
+        "hospital": "Harbor Dental Centre",
+        "location": "Video call",
+        "status": "Scheduled"
+      },
+      {
+        "id": "AP-104",
+        "name": "James Thompson",
+        "type": "Rehabilitation follow-up",
+        "date": "2027-01-07",
+        "time": "14:00",
+        "doctor": "Dr. Ananya Rao",
+        "hospital": "Meridian International Hospital",
+        "location": "In person",
+        "status": "Scheduled"
+      }
+    ],
+    "api": "/api/v1/appointments",
+    "permission": "appointments.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "PATIENT_SUPPORT",
+      "HOSPITAL_PARTNER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "documents",
+    "title": "Documents",
+    "description": "Track document requests, consent and verification without storing real files.",
+    "group": "Workspace",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "filename",
+        "label": "Demo file"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "owner",
+        "label": "Assigned to"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "DOC-101",
+        "name": "Emma Wilson",
+        "type": "Passport",
+        "filename": "passport-demo.pdf",
+        "date": "2026-12-20",
+        "owner": "Sarah Mitchell",
+        "status": "Verified"
+      },
+      {
+        "id": "DOC-102",
+        "name": "Emma Wilson",
+        "type": "Medical report",
+        "filename": "medical-summary-demo.pdf",
+        "date": "2026-12-21",
+        "owner": "Sarah Mitchell",
+        "status": "Verified"
+      },
+      {
+        "id": "DOC-103",
+        "name": "Olivia Bennett",
+        "type": "Medical report",
+        "filename": "dental-record-demo.pdf",
+        "date": "2026-12-23",
+        "owner": "Priya Sharma",
+        "status": "Pending"
+      },
+      {
+        "id": "DOC-104",
+        "name": "Sophie M\u00fcller",
+        "type": "Consent form",
+        "filename": "consent-demo.pdf",
+        "date": "2026-12-28",
+        "owner": "Daniel Brooks",
+        "status": "Requested"
+      }
+    ],
+    "api": "/api/v1/documents",
+    "permission": "documents.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "COMPLIANCE_AUDITOR",
+      "HOSPITAL_PARTNER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "hospitals",
+    "title": "Hospitals & clinics",
+    "description": "Manage partner facilities, specialties, contracts and contact details.",
+    "group": "Provider network",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "city",
+        "label": "City"
+      },
+      {
+        "key": "specialty",
+        "label": "Specialty"
+      },
+      {
+        "key": "contact",
+        "label": "Contact"
+      },
+      {
+        "key": "commission",
+        "label": "Commission"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "HSP-01",
+        "name": "Meridian International Hospital",
+        "city": "New Delhi, India",
+        "specialty": "Orthopedics, general surgery",
+        "contact": "International Patient Desk",
+        "commission": "7",
+        "status": "Active"
+      },
+      {
+        "id": "HSP-02",
+        "name": "Noble Heart Institute",
+        "city": "Gurugram, India",
+        "specialty": "Cardiology, cardiac surgery",
+        "contact": "Patient Services Team",
+        "commission": "5",
+        "status": "Active"
+      },
+      {
+        "id": "HSP-03",
+        "name": "Harbor Dental Centre",
+        "city": "Mumbai, India",
+        "specialty": "Implants, restorative dentistry",
+        "contact": "Care Coordinator",
+        "commission": "10",
+        "status": "Active"
+      },
+      {
+        "id": "HSP-04",
+        "name": "Bloom Women\u2019s Centre",
+        "city": "Bengaluru, India",
+        "specialty": "Women\u2019s health, fertility",
+        "contact": "International Desk",
+        "commission": "6",
+        "status": "Pending"
+      },
+      {
+        "id": "HSP-05",
+        "name": "Clearview Eye Hospital",
+        "city": "Chennai, India",
+        "specialty": "Ophthalmology",
+        "contact": "Patient Relations",
+        "commission": "8",
+        "status": "Active"
+      }
+    ],
+    "api": "/api/v1/hospitals",
+    "permission": "hospitals.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "PARTNER_MANAGER"
+    ]
+  },
+  {
+    "slug": "doctors",
+    "title": "Doctors & specialists",
+    "description": "Maintain the provider directory and specialty availability.",
+    "group": "Provider network",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "specialty",
+        "label": "Specialty"
+      },
+      {
+        "key": "hospital",
+        "label": "Hospital"
+      },
+      {
+        "key": "experience",
+        "label": "Experience"
+      },
+      {
+        "key": "language",
+        "label": "Languages"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "DR-01",
+        "name": "Dr. Ananya Rao",
+        "specialty": "Orthopedics",
+        "hospital": "Meridian International Hospital",
+        "experience": "18",
+        "language": "English, Hindi",
+        "status": "Available"
+      },
+      {
+        "id": "DR-02",
+        "name": "Dr. Vivek Shah",
+        "specialty": "Cardiology",
+        "hospital": "Noble Heart Institute",
+        "experience": "20",
+        "language": "English, Hindi",
+        "status": "Available"
+      },
+      {
+        "id": "DR-03",
+        "name": "Dr. Nisha Patel",
+        "specialty": "Dentistry",
+        "hospital": "Harbor Dental Centre",
+        "experience": "12",
+        "language": "English, Hindi",
+        "status": "Available"
+      },
+      {
+        "id": "DR-04",
+        "name": "Dr. Meera Sethi",
+        "specialty": "Fertility",
+        "hospital": "Bloom Women\u2019s Centre",
+        "experience": "14",
+        "language": "English, Hindi",
+        "status": "On leave"
+      },
+      {
+        "id": "DR-05",
+        "name": "Dr. Kiran Das",
+        "specialty": "Ophthalmology",
+        "hospital": "Clearview Eye Hospital",
+        "experience": "16",
+        "language": "English, Hindi",
+        "status": "Available"
+      },
+      {
+        "id": "DR-06",
+        "name": "Dr. Aisha Khan",
+        "specialty": "General surgery",
+        "hospital": "Meridian International Hospital",
+        "experience": "11",
+        "language": "English, Hindi",
+        "status": "Available"
+      }
+    ],
+    "api": "/api/v1/doctors",
+    "permission": "doctors.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "PARTNER_MANAGER"
+    ]
+  },
+  {
+    "slug": "treatments",
+    "title": "Treatment catalogue",
+    "description": "Define treatment categories and illustrative planning estimates.",
+    "group": "Provider network",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "specialty",
+        "label": "Specialty"
+      },
+      {
+        "key": "price",
+        "label": "Base estimate",
+        "kind": "number"
+      },
+      {
+        "key": "days",
+        "label": "Planning days"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "TR-01",
+        "name": "Knee replacement",
+        "specialty": "Orthopedics",
+        "price": "$6,500",
+        "days": "14",
+        "status": "Active"
+      },
+      {
+        "id": "TR-02",
+        "name": "Hip replacement",
+        "specialty": "Orthopedics",
+        "price": "$7,200",
+        "days": "16",
+        "status": "Active"
+      },
+      {
+        "id": "TR-03",
+        "name": "Cardiac evaluation",
+        "specialty": "Cardiology",
+        "price": "$1,400",
+        "days": "4",
+        "status": "Active"
+      },
+      {
+        "id": "TR-04",
+        "name": "Dental implants",
+        "specialty": "Dentistry",
+        "price": "$2,500",
+        "days": "8",
+        "status": "Active"
+      },
+      {
+        "id": "TR-05",
+        "name": "Fertility consultation",
+        "specialty": "Women\u2019s health",
+        "price": "$650",
+        "days": "3",
+        "status": "Active"
+      },
+      {
+        "id": "TR-06",
+        "name": "Ophthalmology",
+        "specialty": "Eye care",
+        "price": "$1,200",
+        "days": "5",
+        "status": "Active"
+      },
+      {
+        "id": "TR-07",
+        "name": "Spine consultation",
+        "specialty": "Orthopedics",
+        "price": "$550",
+        "days": "3",
+        "status": "Active"
+      },
+      {
+        "id": "TR-08",
+        "name": "Bariatric consultation",
+        "specialty": "General surgery",
+        "price": "$700",
+        "days": "4",
+        "status": "Active"
+      }
+    ],
+    "api": "/api/v1/treatments",
+    "permission": "treatments.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "PARTNER_MANAGER"
+    ]
+  },
+  {
+    "slug": "visas",
+    "title": "Visa assistance",
+    "description": "Track visa support letters, application status and document expiry.",
+    "group": "Travel & care",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "country",
+        "label": "Country"
+      },
+      {
+        "key": "destination",
+        "label": "Destination"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "application",
+        "label": "Reference"
+      },
+      {
+        "key": "submitted",
+        "label": "Submitted"
+      },
+      {
+        "key": "expiry",
+        "label": "Expires"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "VS-101",
+        "name": "Emma Wilson",
+        "country": "United Kingdom",
+        "destination": "India",
+        "type": "Medical visa",
+        "application": "DEMO-VISA-101",
+        "submitted": "2026-12-21",
+        "expiry": "2027-03-25",
+        "status": "Approved"
+      },
+      {
+        "id": "VS-102",
+        "name": "Noah Williams",
+        "country": "United States",
+        "destination": "India",
+        "type": "Medical visa",
+        "application": "DEMO-VISA-102",
+        "submitted": "2026-12-29",
+        "expiry": "",
+        "status": "Submitted"
+      }
+    ],
+    "api": "/api/v1/visas",
+    "permission": "visas.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "TRAVEL_COORDINATOR",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "travel",
+    "title": "Travel itinerary",
+    "description": "Plan inbound and outbound flights and companion travel.",
+    "group": "Travel & care",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "from",
+        "label": "From"
+      },
+      {
+        "key": "to",
+        "label": "To"
+      },
+      {
+        "key": "flight",
+        "label": "Flight"
+      },
+      {
+        "key": "arrival",
+        "label": "Arrival"
+      },
+      {
+        "key": "departure",
+        "label": "Departure"
+      },
+      {
+        "key": "companions",
+        "label": "Companions"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "TV-101",
+        "name": "Emma Wilson",
+        "from": "London (LHR)",
+        "to": "Delhi (DEL)",
+        "flight": "DEMO-102",
+        "arrival": "2027-01-12",
+        "departure": "2027-01-29",
+        "companions": "1",
+        "status": "Confirmed"
+      },
+      {
+        "id": "TV-102",
+        "name": "Noah Williams",
+        "from": "New York (JFK)",
+        "to": "Delhi (DEL)",
+        "flight": "Pending",
+        "arrival": "2027-01-17",
+        "departure": "2027-01-23",
+        "companions": "0",
+        "status": "Pending"
+      }
+    ],
+    "api": "/api/v1/travel",
+    "permission": "travel_bookings.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "TRAVEL_COORDINATOR",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "hotels",
+    "title": "Accommodation",
+    "description": "Coordinate patient and companion stays with accessibility needs.",
+    "group": "Travel & care",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "hotel",
+        "label": "Hotel"
+      },
+      {
+        "key": "city",
+        "label": "City"
+      },
+      {
+        "key": "checkIn",
+        "label": "Check-in"
+      },
+      {
+        "key": "checkOut",
+        "label": "Check-out"
+      },
+      {
+        "key": "room",
+        "label": "Room"
+      },
+      {
+        "key": "rate",
+        "label": "Rate"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "HT-101",
+        "name": "Emma Wilson",
+        "hotel": "Parkside Residence (demo)",
+        "city": "New Delhi",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-29",
+        "room": "Accessible double",
+        "rate": "70",
+        "status": "Confirmed"
+      },
+      {
+        "id": "HT-102",
+        "name": "James Thompson",
+        "hotel": "Orchard Suites (demo)",
+        "city": "New Delhi",
+        "checkIn": "2026-12-15",
+        "checkOut": "2027-01-09",
+        "room": "Executive twin",
+        "rate": "65",
+        "status": "Checked in"
+      }
+    ],
+    "api": "/api/v1/hotels",
+    "permission": "hotel_bookings.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "TRAVEL_COORDINATOR",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "transfers",
+    "title": "Ground transport",
+    "description": "Manage airport pickups, hospital trips and vehicle assignments.",
+    "group": "Travel & care",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "time",
+        "label": "Time (IST)"
+      },
+      {
+        "key": "from",
+        "label": "From"
+      },
+      {
+        "key": "to",
+        "label": "To"
+      },
+      {
+        "key": "driver",
+        "label": "Driver"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "TX-101",
+        "name": "Emma Wilson",
+        "type": "Airport pickup",
+        "date": "2027-01-12",
+        "time": "09:45",
+        "from": "Delhi airport",
+        "to": "Parkside Residence",
+        "driver": "Demo driver A",
+        "status": "Scheduled"
+      },
+      {
+        "id": "TX-102",
+        "name": "James Thompson",
+        "type": "Hospital transfer",
+        "date": "2027-01-07",
+        "time": "13:15",
+        "from": "Orchard Suites",
+        "to": "Meridian International Hospital",
+        "driver": "Demo driver B",
+        "status": "Confirmed"
+      }
+    ],
+    "api": "/api/v1/transfers",
+    "permission": "transfers.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "TRAVEL_COORDINATOR",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "invoices",
+    "title": "Invoices",
+    "description": "Manage billing, deposits and outstanding balances by currency.",
+    "group": "Finance",
+    "columns": [
+      {
+        "key": "id",
+        "label": "Reference"
+      },
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "due",
+        "label": "Due date"
+      },
+      {
+        "key": "amount",
+        "label": "Amount",
+        "kind": "number"
+      },
+      {
+        "key": "paid",
+        "label": "Paid",
+        "kind": "number"
+      },
+      {
+        "key": "balance",
+        "label": "Balance",
+        "kind": "number"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "INV-001",
+        "name": "Emma Wilson",
+        "date": "2026-12-24",
+        "due": "2027-01-08",
+        "amount": "$7,970",
+        "paid": "$2,500",
+        "balance": "$5,470",
+        "status": "Partially paid"
+      },
+      {
+        "id": "INV-002",
+        "name": "Michael Carter",
+        "date": "2026-12-12",
+        "due": "2026-12-28",
+        "amount": "$1,400",
+        "paid": "$1,400",
+        "balance": "$0",
+        "status": "Paid"
+      },
+      {
+        "id": "INV-003",
+        "name": "Noah Williams",
+        "date": "2026-12-29",
+        "due": "2027-01-10",
+        "amount": "$1,190",
+        "paid": "$0",
+        "balance": "$1,190",
+        "status": "Unpaid"
+      }
+    ],
+    "api": "/api/v1/invoices",
+    "permission": "invoices.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "payments",
+    "title": "Payments",
+    "description": "Record payment references, reconcile deposits and track refunds.",
+    "group": "Finance",
+    "columns": [
+      {
+        "key": "id",
+        "label": "Reference"
+      },
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "invoice",
+        "label": "Invoice"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "amount",
+        "label": "Amount",
+        "kind": "number"
+      },
+      {
+        "key": "method",
+        "label": "Method"
+      },
+      {
+        "key": "reference",
+        "label": "Reference"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "PAY-001",
+        "name": "Emma Wilson",
+        "invoice": "INV-001",
+        "date": "2026-12-24",
+        "amount": "$2,500",
+        "method": "Bank transfer",
+        "reference": "DEMO-REF-101",
+        "status": "Received"
+      },
+      {
+        "id": "PAY-002",
+        "name": "Michael Carter",
+        "invoice": "INV-002",
+        "date": "2026-12-15",
+        "amount": "$1,400",
+        "method": "Card",
+        "reference": "DEMO-REF-102",
+        "status": "Received"
+      }
+    ],
+    "api": "/api/v1/payments",
+    "permission": "payments.read",
+    "roles": [
+      "OWNER",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "commissions",
+    "title": "Commissions",
+    "description": "Track partner fee obligations and settlement approvals.",
+    "group": "Finance",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "patient",
+        "label": "Patient"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "base",
+        "label": "Eligible amount",
+        "kind": "number"
+      },
+      {
+        "key": "rate",
+        "label": "Rate"
+      },
+      {
+        "key": "commissionAmount",
+        "label": "Commission",
+        "kind": "number"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "COM-01",
+        "name": "Meridian International Hospital",
+        "patient": "Emma Wilson",
+        "type": "Hospital referral",
+        "base": "$6,500",
+        "rate": "7",
+        "commissionAmount": "$455",
+        "date": "2027-01-30",
+        "status": "Pending"
+      },
+      {
+        "id": "COM-02",
+        "name": "International Referral Partner (demo)",
+        "patient": "Michael Carter",
+        "type": "Partner commission",
+        "base": "$1,400",
+        "rate": "5",
+        "commissionAmount": "$70",
+        "date": "2027-01-15",
+        "status": "Approved"
+      }
+    ],
+    "api": "/api/v1/commissions",
+    "permission": "commissions.read",
+    "roles": [
+      "OWNER",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PARTNER_MANAGER",
+      "REFERRAL_PARTNER"
+    ]
+  },
+  {
+    "slug": "followups",
+    "title": "Post-treatment care",
+    "description": "Coordinate discharge, patient check-ins and handover to local care.",
+    "group": "Travel & care",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "owner",
+        "label": "Assigned to"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "FU-101",
+        "name": "James Thompson",
+        "type": "Rehabilitation check-in",
+        "date": "2027-01-07",
+        "owner": "Sarah Mitchell",
+        "status": "Scheduled"
+      },
+      {
+        "id": "FU-102",
+        "name": "Charlotte Dubois",
+        "type": "30-day post-care",
+        "date": "2027-01-06",
+        "owner": "Daniel Brooks",
+        "status": "Scheduled"
+      }
+    ],
+    "api": "/api/v1/followups",
+    "permission": "followups.read",
+    "roles": [
+      "OWNER",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "PATIENT_SUPPORT",
+      "PATIENT"
+    ]
+  },
+  {
+    "slug": "tasks",
+    "title": "Tasks & reminders",
+    "description": "Assign work to coordinators and track deadlines.",
+    "group": "Operations",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "patient",
+        "label": "Patient"
+      },
+      {
+        "key": "owner",
+        "label": "Assigned to"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "priority",
+        "label": "Priority",
+        "kind": "status"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "TK-101",
+        "name": "Confirm Emma\u2019s airport assistance",
+        "patient": "Emma Wilson",
+        "owner": "Sarah Mitchell",
+        "date": "2026-12-31",
+        "priority": "High",
+        "status": "Open"
+      },
+      {
+        "id": "TK-102",
+        "name": "Review Olivia\u2019s medical documents",
+        "patient": "Olivia Bennett",
+        "owner": "Priya Sharma",
+        "date": "2027-01-02",
+        "priority": "High",
+        "status": "Open"
+      },
+      {
+        "id": "TK-103",
+        "name": "Send Noah\u2019s booking checklist",
+        "patient": "Noah Williams",
+        "owner": "Arjun Mehta",
+        "date": "2027-01-03",
+        "priority": "Medium",
+        "status": "Open"
+      },
+      {
+        "id": "TK-104",
+        "name": "Confirm James\u2019s follow-up",
+        "patient": "James Thompson",
+        "owner": "Sarah Mitchell",
+        "date": "2027-01-04",
+        "priority": "Medium",
+        "status": "Completed"
+      }
+    ],
+    "api": "/api/v1/tasks",
+    "permission": "tasks.read",
+    "roles": [
+      "OWNER",
+      "CRM_MANAGER",
+      "SALES_EXECUTIVE",
+      "COORDINATOR",
+      "MEDICAL_REVIEWER",
+      "TRAVEL_COORDINATOR",
+      "FINANCE_OFFICER",
+      "FINANCE_MANAGER",
+      "PARTNER_MANAGER",
+      "PATIENT_SUPPORT"
+    ]
+  },
+  {
+    "slug": "partners",
+    "title": "Referral partners",
+    "description": "Manage international agency relationships and referral agreements.",
+    "group": "Provider network",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "country",
+        "label": "Country"
+      },
+      {
+        "key": "type",
+        "label": "Type"
+      },
+      {
+        "key": "contact",
+        "label": "Contact"
+      },
+      {
+        "key": "commission",
+        "label": "Commission"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "REF-01",
+        "name": "Atlantic Health Referral (demo)",
+        "country": "United Kingdom",
+        "type": "Referral agency",
+        "contact": "Partner desk",
+        "commission": "5",
+        "status": "Active"
+      },
+      {
+        "id": "REF-02",
+        "name": "Pacific Care Network (demo)",
+        "country": "Australia",
+        "type": "Referral agency",
+        "contact": "Partner desk",
+        "commission": "5",
+        "status": "Pending"
+      }
+    ],
+    "api": "/api/v1/partners",
+    "permission": "partners.read",
+    "roles": [
+      "OWNER",
+      "PARTNER_MANAGER",
+      "CRM_MANAGER"
+    ]
+  },
+  {
+    "slug": "team",
+    "title": "Team & access",
+    "description": "Prototype user provisioning, role allocation and organization membership.",
+    "group": "Operations",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "email",
+        "label": "Email"
+      },
+      {
+        "key": "role",
+        "label": "Role"
+      },
+      {
+        "key": "branch",
+        "label": "Organization"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      },
+      {
+        "key": "lastActive",
+        "label": "Last active"
+      }
+    ],
+    "rows": [
+      {
+        "id": "U-101",
+        "name": "Sarah Mitchell",
+        "email": "sarah.mitchell@example.com",
+        "role": "Coordinator",
+        "branch": "CareBridge India",
+        "status": "Active",
+        "lastActive": "2026-12-31"
+      },
+      {
+        "id": "U-102",
+        "name": "Arjun Mehta",
+        "email": "arjun.mehta@example.com",
+        "role": "Medical reviewer",
+        "branch": "CareBridge India",
+        "status": "Active",
+        "lastActive": "2026-12-31"
+      },
+      {
+        "id": "U-103",
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.com",
+        "role": "Coordinator",
+        "branch": "CareBridge India",
+        "status": "Active",
+        "lastActive": "2026-12-31"
+      },
+      {
+        "id": "U-104",
+        "name": "Daniel Brooks",
+        "email": "daniel.brooks@example.com",
+        "role": "Travel coordinator",
+        "branch": "CareBridge India",
+        "status": "Active",
+        "lastActive": "2026-12-31"
+      },
+      {
+        "id": "U-105",
+        "name": "Mahtab Ansari",
+        "email": "mahtab.ansari@example.com",
+        "role": "Owner",
+        "branch": "CareBridge India",
+        "status": "Active",
+        "lastActive": "2026-12-31"
+      }
+    ],
+    "api": "/api/v1/team/principals",
+    "permission": "principals.read",
+    "roles": [
+      "OWNER",
+      "ADMIN",
+      "COMPLIANCE_AUDITOR"
+    ]
+  },
+  {
+    "slug": "audit",
+    "title": "Audit log",
+    "description": "Review recorded demo actions. Production audit events must be immutable.",
+    "group": "Operations",
+    "columns": [
+      {
+        "key": "name",
+        "label": "Name"
+      },
+      {
+        "key": "actor",
+        "label": "Actor"
+      },
+      {
+        "key": "action",
+        "label": "Action"
+      },
+      {
+        "key": "entity",
+        "label": "Entity"
+      },
+      {
+        "key": "date",
+        "label": "Date"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "kind": "status"
+      }
+    ],
+    "rows": [
+      {
+        "id": "AU-001",
+        "name": "Demo workspace created",
+        "actor": "System",
+        "action": "CREATE",
+        "entity": "Workspace",
+        "date": "2026-12-31 09:00",
+        "status": "Success"
+      }
+    ],
+    "api": "/api/v1/audit",
+    "permission": "audit_events.read",
+    "roles": [
+      "OWNER",
+      "ADMIN",
+      "COMPLIANCE_AUDITOR"
+    ]
+  }
+]

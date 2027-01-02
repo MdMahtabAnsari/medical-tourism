@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/theme.css",
+    "baseColor": "slate",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@carebridge/ui/components",
+    "ui": "@carebridge/ui/components",
+    "utils": "@carebridge/ui/lib/utils",
+    "lib": "@carebridge/ui/lib",
+    "hooks": "@carebridge/ui/hooks"
+  }
+}
