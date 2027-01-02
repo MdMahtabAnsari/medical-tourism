@@ -62,6 +62,8 @@ module.exports = function createServer({dir=path.resolve(__dirname,'../.data'),i
   fs.renameSync(file+'.tmp',file)
   state=next
  }
+ const fees=require('../public/payment-demo/engine.js')
+ let billing=fees.start()
  const timer=setInterval(()=>{
   const r=state.runs[0]
   if(!r||!(r.status==='Running'||r.status==='Failed'&&r.retryAt<=Date.now()))return
@@ -81,12 +83,19 @@ module.exports = function createServer({dir=path.resolve(__dirname,'../.data'),i
    const url=new URL(req.url,'http://'+host)
    if(url.pathname.startsWith('/api/demo/')){
     const route=url.pathname.slice(10)
+    if(req.method==='GET'&&route==='billing/state')return send(200,billing)
     if(req.method==='GET'&&route==='state')return send(200,state)
     if(req.method!=='POST'||req.headers['content-type']!=='application/json')return send(405,{error:'POST JSON required'})
     let body=''
     for await(const chunk of req){body+=chunk;if(body.length>4096)return send(413,{error:'Payload too large'})}
     const input=JSON.parse(body)
     if(!input||typeof input!=='object'||Array.isArray(input))return send(400,{error:'Expected an object'})
+    if(route==='billing/reset'){billing=fees.start();return send(200,billing)}
+    if(route.startsWith('billing/')){
+     const op=Object.hasOwn(fees.routes,input.action)&&fees.routes[input.action]
+     if(!op||route!=='billing/'+op[1])return send(404,{})
+     return send(fees.apply(billing,input),billing)
+    }
     if(input.version!==state.version&&!(route==='runs/action'&&['pause','fast','stop'].includes(input.action)&&input.expected==='Running'&&state.runs[0]?.status==='Running'))return send(409,{error:'Refresh and retry'})
     const next=structuredClone(state),code=command(next,route,input)
     if(code!==200)return send(code,{error:'Invalid command or state'})

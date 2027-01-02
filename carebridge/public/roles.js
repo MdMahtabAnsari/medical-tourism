@@ -158,6 +158,7 @@ const navGroups=[['Workspace',[['dashboard','Overview','dashboard'],['leads','En
 render=function(){let n=document.querySelector('.navscroll')?.scrollTop||0;if(!can(page)){page='dashboard';detail=null}if(detail&&!getRow(page,detail)){detail=null}
  let nav=navGroups.map(([g,items])=>{let permitted=items.filter(([k])=>can(k));return permitted.length?'<div class="navgroup">'+esc(g)+'</div>'+permitted.map(([k,t,i])=>'<button class="navitem '+(page===k?'active':'')+'" onclick="goto(\''+k+'\')">'+I(i)+'<span>'+esc(t)+'</span>'+(['leads','tasks','approvals'].includes(k)?'<span class="count">'+rowsFor(k).filter(x=>['New','Open','Pending'].includes(x.status)).length+'</span>':'')+'</button>').join(''):''}).join('');
  const shortcuts = [
+  '<a class="navitem" style="text-decoration:none" href="/payment-demo/">'+I('wallet')+'<span>Payment walkthrough</span></a>',
   role==='Owner' ? `<a class="navitem active" style="text-decoration:none" href="/automation/">${I('kanban')}<span>Solo automation</span></a>` : '',
   can('architecture') ? `<button class="navitem" onclick="bpTab='flow';goto('architecture')">${I('shield')}<span>Auth flow</span></button><button class="navitem" onclick="showImpactDirectory()">${I('database')}<span>API effects</span></button>` : '',
   can('leads') ? '<a class="navitem" style="text-decoration:none" href="/frontend/crm/">'+I('chart')+'<span>CRM pipeline ↗</span></a>' : '',
